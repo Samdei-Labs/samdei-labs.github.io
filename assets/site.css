@@ -1,6 +1,8 @@
-/* Samdei Labs site. Direction A "Plain" with B's candidate-card example (the user's choice, 2026-11-30): a white page,
-   one accent (the apps' navy), the krama check only as a thin band at the top and in the icons. Fonts: the visitor's own, plus our Khmer font (same origin, Khmer characters only,
-   so pages without Khmer never download it). Nothing here loads from another site. */
+/* Samdei Labs site (#102 design, 2026-11-30). White and the krama's indigo, nothing else. The krama check is used in
+   a few places only: the band at the top and bottom of every page, the brand's mark, and the panel the app's screenshot
+   stands on (home tile, product hero). A wide canvas (1140 px) with text kept to a readable measure (about 68ch).
+   Fonts: the visitor's own for Latin, plus our Khmer font from this site (Khmer characters only, so pages without Khmer
+   never download it). No script, nothing loaded from another site. */
 
 @font-face {
   font-family: "Samdei Khmer";
@@ -11,92 +13,63 @@
 }
 
 :root {
-  --bg: #ffffff; --fg: #16181d; --muted: #545b67; --line: #e1e4e9; --soft: #f4f5f7; --card: #ffffff;
-  --accent: #1f4e8c; --on-accent: #ffffff; --krama: #1f4e8c;
+  --bg: #ffffff; --fg: #0e1726; --muted: #4a5466; --line: #dfe4ec; --soft: #f3f6fa; --card: #ffffff;
+  --accent: #1f4e8c; --on-accent: #ffffff; --krama: #1f4e8c; --ink: #173d70;
   --stripe-wide: rgba(255, 255, 255, .10); --stripe-thin: rgba(255, 255, 255, .16);
+  --max: 71.25rem; --gutter: 16px; --measure: 68ch;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111215; --fg: #ececef; --muted: #a4a9b2; --line: #2a2d33; --soft: #1b1d21; --card: #25282e;
-    --accent: #8db4ea; --on-accent: #0f2440; --krama: #1f4e8c;
+    --bg: #0b111c; --fg: #e9eef6; --muted: #a9b3c4; --line: #243049; --soft: #111a2a; --card: #172238;
+    --accent: #93b8ec; --on-accent: #0b1a33; --krama: #1f4e8c; --ink: #173d70;
   }
 }
+@media (min-width: 40rem) { :root { --gutter: 24px; } }
+@media (min-width: 56rem) { :root { --gutter: 32px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--fg);
-  font: 17px/1.65 "Samdei Khmer", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+  font: 17px/1.6 "Samdei Khmer", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP",
     "Khmer Sangam MN", "Khmer UI", "Noto Sans Khmer", sans-serif;
   overflow-wrap: break-word;
 }
-:lang(km) { letter-spacing: 0; }
 html:lang(km) body { font-size: 18px; line-height: 1.85; }
-html:lang(km) h1, html:lang(km) h2, html:lang(km) h3 { line-height: 1.5; }
 [lang="km"] { line-height: 1.9; }
 
-/* The krama check: navy with white stripes, as in the app icon (#40). */
-.krama, body::before {
+/* The krama check: indigo with white stripes, as in the app icon (#40). */
+.krama, body::before, body::after, header.site .brand::before {
+  --k: 1px;      /* the check's scale: one step of its 20-step repeat */
   background-color: var(--krama);
   background-image:
-    repeating-linear-gradient(90deg, transparent 0 4px, var(--stripe-wide) 4px 10px, transparent 10px 14px,
-      var(--stripe-thin) 14px 15px, transparent 15px 20px),
-    repeating-linear-gradient(0deg, transparent 0 4px, var(--stripe-wide) 4px 10px, transparent 10px 14px,
-      var(--stripe-thin) 14px 15px, transparent 15px 20px);
+    repeating-linear-gradient(90deg, transparent 0 calc(4 * var(--k)), var(--stripe-wide) calc(4 * var(--k)) calc(10 * var(--k)),
+      transparent calc(10 * var(--k)) calc(14 * var(--k)), var(--stripe-thin) calc(14 * var(--k)) calc(15 * var(--k)),
+      transparent calc(15 * var(--k)) calc(20 * var(--k))),
+    repeating-linear-gradient(0deg, transparent 0 calc(4 * var(--k)), var(--stripe-wide) calc(4 * var(--k)) calc(10 * var(--k)),
+      transparent calc(10 * var(--k)) calc(14 * var(--k)), var(--stripe-thin) calc(14 * var(--k)) calc(15 * var(--k)),
+      transparent calc(15 * var(--k)) calc(20 * var(--k)));
 }
-body::before { content: ""; display: block; height: 6px; }
+.media.krama, .pshot.krama { --k: 1.5px; }      /* a larger weave on the panels behind the screenshots */
+body::before, body::after { content: ""; display: block; height: 6px; }
 
-.wrap { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
-@media (min-width: 40rem) { .wrap { padding: 0 24px; } }
+.wrap { max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
 
-a { color: var(--accent); text-underline-offset: .18em; }
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 .skip { position: absolute; left: 8px; top: -100px; padding: 8px 12px; background: var(--bg); z-index: 1; }
 .skip:focus { top: 8px; }
 
-header.site .wrap { display: flex; align-items: center; gap: 12px; min-height: 56px; }
-header.site .brand { font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; }
-header.site .langs { margin-left: auto; display: flex; gap: 12px; font-size: .95rem; }
-/* The site menu: next to the language link on a wide screen; on a phone its own row under the brand. */
-header.site .wrap { flex-wrap: wrap; }
-header.site .menu { display: flex; gap: 20px; font-size: .95rem; }
-header.site .menu a { color: var(--muted); text-decoration: none; }
-header.site .menu a:hover { color: var(--fg); text-decoration: underline; }
-header.site .menu a[aria-current] { color: var(--fg); font-weight: 600; }
-@media (min-width: 40rem) {
-  header.site .menu { margin-left: auto; }
-  header.site .langs { margin-left: 0; padding-left: 16px; border-left: 1px solid var(--line); }
-}
-@media (max-width: 39.99rem) {
-  header.site .wrap { row-gap: 0; }
-  header.site .menu { order: 3; flex-basis: 100%; padding-bottom: 10px; }
-}
-
-/* The product block (#102): icon, name and tagline once, the tabs under them. Large on the overview, small elsewhere. */
-.phead { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.phead .pid { display: flex; align-items: center; gap: 12px; padding-top: 14px; }
-.phead.big .pid { gap: 16px; padding-top: 24px; }
-.phead img { border-radius: 9px; flex: none; }
-.phead.big img { border-radius: 15px; }
-.phead h1 { margin: 0; font-size: 1.75rem; }
-.phead .ptag { margin: 0; color: var(--muted); font-weight: 500; }
-.phead .pname { font-weight: 700; font-size: 1.1rem; color: var(--fg); text-decoration: none; }
-.phead .tabs { display: flex; gap: 22px; margin-top: 12px; }
-.phead .tabs a { padding: 6px 0 9px; color: var(--muted); text-decoration: none; font-size: .95rem;
-  border-bottom: 2px solid transparent; }
-.phead .tabs a:hover { color: var(--fg); }
-.phead .tabs a[aria-current="page"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }
-
-/* A tagline breaks only between its phrases (build.py nowrap_phrases), never inside a Khmer phrase. */
-.nowrap { white-space: nowrap; }
-
-main { padding-top: 0; padding-bottom: 56px; }
-h1 { font-size: 2.1rem; line-height: 1.2; letter-spacing: -.01em; margin: 32px 0 12px; }
-h2 { font-size: 1.35rem; line-height: 1.3; margin: 40px 0 8px; }
-h3 { font-size: 1.1rem; line-height: 1.35; margin: 28px 0 6px; }
+/* Type: big, confident headings and a quiet body. Never letter-spacing on Khmer (it breaks the shaping). */
+h1, h2, h3 { font-weight: 700; color: var(--fg); }
+h1 { font-size: clamp(2rem, 1.55rem + 1.9vw, 2.75rem); line-height: 1.15; letter-spacing: -.02em; margin: 40px 0 16px; }
+h2 { font-size: clamp(1.55rem, 1.25rem + 1.3vw, 2.15rem); line-height: 1.2; letter-spacing: -.015em; margin: 48px 0 12px; }
+h3 { font-size: 1.15rem; line-height: 1.35; letter-spacing: -.005em; margin: 28px 0 6px; font-weight: 650; }
+:lang(km) { letter-spacing: 0; }
+html:lang(km) h1, html:lang(km) h2, html:lang(km) h3 { line-height: 1.55; }
 p, ul, ol { margin: 0 0 14px; }
 ul, ol { padding-left: 1.4em; }
 li { margin: 4px 0; }
@@ -107,17 +80,63 @@ pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-
 pre code { padding: 0; background: none; }
 strong { font-weight: 650; }
 
-/* Hero */
-.hero { padding: 8px 0 8px; }
-.overview .hero .intro { margin-top: 24px; }
-.hero .lead { font-size: 1.3rem; line-height: 1.45; font-weight: 600; margin-bottom: 10px; }
-.home .hero h1 { margin-top: 48px; }
-.home .hero .lead { color: var(--muted); font-weight: 400; }
+/* A tagline breaks only between its phrases (build.py nowrap_phrases), never inside a Khmer phrase. */
+.nowrap { white-space: nowrap; }
+
+/* The site bar: the brand (with a small krama mark) on the left; the menu and the language link on the right. On a
+   phone the menu gets its own row under the brand. */
+header.site { border-bottom: 1px solid var(--line); }
+header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 64px; }
+header.site .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem;
+  letter-spacing: -.01em; color: var(--fg); text-decoration: none; }
+header.site .brand::before { content: ""; width: 22px; height: 22px; border-radius: 6px; flex: none; }
+header.site .langs { margin-left: auto; display: flex; gap: 12px; font-size: .95rem; }
+header.site .menu { display: flex; gap: 24px; font-size: .95rem; }
+header.site .menu a { color: var(--muted); text-decoration: none; }
+header.site .menu a:hover { color: var(--fg); text-decoration: underline; }
+header.site .menu a[aria-current] { color: var(--fg); font-weight: 600; }
+@media (min-width: 40rem) {
+  header.site .menu { margin-left: auto; }
+  header.site .langs { margin-left: 8px; padding-left: 20px; border-left: 1px solid var(--line); }
+}
+@media (max-width: 39.99rem) {
+  header.site .menu { order: 3; flex-basis: 100%; padding-bottom: 12px; }
+}
+
+/* A product's bar: its tabs (Overview, Support, Privacy); on its other pages also a small icon and its name. */
+.phead { border-bottom: 1px solid var(--line); }
+.phead .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; }
+.phead .pid { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
+.phead .pid img { border-radius: 7px; flex: none; }
+.phead .pname { font-weight: 650; color: var(--fg); text-decoration: none; }
+.phead .pname:hover { text-decoration: underline; }
+.phead .tabs { display: flex; gap: 24px; margin-bottom: -1px; }
+.phead .tabs a { display: block; padding: 13px 0 11px; color: var(--muted); text-decoration: none; font-size: .95rem;
+  border-bottom: 2px solid transparent; }
+.phead .tabs a:hover { color: var(--fg); }
+.phead .tabs a[aria-current="page"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }
+
+main { padding-bottom: 72px; }
+
+/* The first screen of the home page and of a product's overview */
+.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); }
+.hero h1 { margin: 0; font-size: clamp(2.75rem, 1.7rem + 4.4vw, 4.5rem); line-height: 1.04; letter-spacing: -.035em; }
+.hero .lead { margin: 16px 0 0; font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.85rem); line-height: 1.35; color: var(--muted);
+  max-width: 30ch; }
+.hero .ptag { margin: 14px 0 0; font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.8rem); line-height: 1.35; font-weight: 600;
+  color: var(--accent); }
+html:lang(km) .hero .ptag { line-height: 1.7; }
+.hero .appicon { display: block; width: 80px; height: 80px; border-radius: 18px; margin-bottom: 28px; }
+.hero .intro { margin: 24px 0 0; max-width: 60ch; font-size: 1.07rem; }
+.hero .platforms { margin: 16px 0 0; color: var(--muted); font-size: .95rem; }
+@media (min-width: 56rem) {
+  .hero .has-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 64px; align-items: center; }
+}
 
 /* The example, drawn like the keyboard's candidate card (#40 design B): what you type, then the Khmer on a card with
-   the navy line under it. */
-.example { margin: 24px 0 8px; padding: 14px; max-width: 26rem; background: var(--soft); border: 1px solid var(--line);
-  border-radius: 14px; }
+   the indigo line under it. */
+.example { margin: 28px 0 0; padding: 16px; max-width: 28rem; background: var(--soft); border: 1px solid var(--line);
+  border-radius: 16px; }
 .example dl { margin: 0; }
 .example dt { color: var(--muted); font-size: .8rem; }
 .example dd { margin: 0; }
@@ -125,49 +144,125 @@ strong { font-weight: 650; }
 .example .to { margin-top: 4px; padding: 6px 14px 4px; background: var(--card); border: 1px solid var(--line);
   border-radius: 10px; box-shadow: inset 0 -3px 0 var(--accent); font-size: 1.6rem; line-height: 1.7; }
 
-/* The overview's image (product.toml [media], #102 round 5): one still or short loop of the app, next to the example card
-   on a wide screen, under it on a phone. The animated version is offered only without prefers-reduced-motion (build.py
-   writes it as a <picture> <source>), so it never moves for visitors who asked for less motion. */
-.media { margin: 16px 0 8px; }
-.media img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 18px;
-  border: 1px solid var(--line); background: var(--soft); }
-@media (min-width: 46rem) {
-  .overview .hero .has-media { display: grid; grid-template-columns: minmax(0, 26rem) 220px; column-gap: 24px;
-    justify-content: space-between; align-items: start; }
-  .overview .hero .has-media .intro { grid-column: 1 / -1; }
-  .overview .hero .has-media .media { margin-top: 24px; }
+/* The app's screenshot on a krama panel (product.toml [media]; the chat and the keyboard, 480 x 772). The animated
+   version, when there is one, is offered only without prefers-reduced-motion (build.py writes it as a <picture>
+   <source>), so it never moves for visitors who asked for less motion. The corners: 10% of the width, round. */
+.media { margin: 0; padding: clamp(28px, 5vw, 48px) 24px; border-radius: 24px; display: flex; justify-content: center;
+  align-items: center; }
+.media picture { display: block; width: 100%; max-width: 340px; }
+.media img, .pshot img { display: block; width: 100%; height: auto; border-radius: 10% / 6.2%; background: #f2f2f7;
+  box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 28px 48px -20px rgba(4, 16, 38, .7); }
+@media (max-width: 55.99rem) { .media { margin-top: 40px; } .media picture { max-width: 300px; } }
+
+/* Sections (the overview, About): a heading, and a grid of short items (### in the Markdown) next to it on a wide
+   screen. Sections without items stay plain text; on the overview the last few sit side by side. */
+.sec { border-top: 1px solid var(--line); padding: clamp(36px, 5vw, 64px) 0 8px; }
+.sec > h2, .shead > h2 { margin-top: 0; }
+.sec > p, .shead > p { max-width: var(--measure); }
+.shead > p { color: var(--muted); }
+.items { display: grid; gap: 28px 40px; margin-top: 24px; }
+@media (min-width: 40rem) {
+  .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .items > .item:first-child:nth-last-child(odd) { grid-column: 1 / -1; }      /* an odd number: the first is wide */
+  .items:has(> .item:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .items:has(> .item:nth-child(3):last-child) > .item { grid-column: auto; }
+}
+@media (min-width: 56rem) {
+  .sec.has-items { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 0 64px; }
+  .sec.has-items .items { margin-top: 6px; }
+  .shead { position: sticky; top: 24px; align-self: start; }
+}
+.item { border-top: 1px solid var(--line); padding-top: 18px; }
+.item h3 { margin: 0 0 8px; }
+.item p { margin: 0 0 10px; color: var(--muted); }
+.item:has(.pairs) { grid-column: 1 / -1; }
+/* the one item the overview marks {#private}: no data leaves the device, the keyboard needs no Full Access */
+.item:has(> h3#private) { border: 0; padding: 22px 24px 14px; border-radius: 18px; background: var(--ink); }
+.item:has(> h3#private) h3, .item:has(> h3#private) p { color: #ffffff; }
+.item:has(> h3#private) a { color: #ffffff; }
+
+/* Examples: `romanized` → Khmer, one per row, the three columns aligned (build.py: a list of such lines) */
+.pairs { list-style: none; margin: 16px 0 12px; padding: 4px 20px; display: grid;
+  grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); column-gap: 16px;
+  background: var(--soft); border: 1px solid var(--line); border-radius: 16px; }
+.pairs li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 16px; align-items: baseline;
+  margin: 0; padding: 12px 0; }
+.pairs li + li { border-top: 1px solid var(--line); }
+.pairs code { background: none; padding: 0; font-size: .9rem; color: var(--fg); }
+.pairs .arrow { color: var(--accent); }
+.pairs .out { font-size: 1.3rem; line-height: 1.6; }
+.pairs.long, .pairs.long li { grid-template-columns: auto minmax(0, 1fr); }
+.pairs.long li { display: grid; row-gap: 2px; }
+.pairs.long code { grid-column: 1 / -1; }
+@media (max-width: 39.99rem) {
+  .pairs, .pairs li { grid-template-columns: auto minmax(0, 1fr); }
+  .pairs { padding: 4px 16px; }
+  .pairs code { grid-column: 1 / -1; }
 }
 
-/* Top page: the products */
-.products { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
-.product { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--line); position: relative; }
-.product img { flex: none; border-radius: 13px; }
-.product h3 { margin: 0 0 2px; font-size: 1.2rem; }
+/* The overview: the sections without items (requirements, the icon, contact) side by side on a wide screen */
+@media (min-width: 56rem) {
+  .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+  .sections > * { grid-column: 1 / -1; }
+  .sections > .sec:not(.has-items) { grid-column: auto; }
+  .sections > .sec:not(.has-items) > h2 { font-size: 1.15rem; letter-spacing: -.005em; margin-bottom: 10px; }
+  .sections > .sec:not(.has-items) ul { padding-left: 1.1em; }
+}
+
+/* The home page: the site's name and what it is, then the products as tiles. A product with a screenshot is a large
+   tile with its screenshot on a krama panel; more products would follow as smaller tiles. */
+.home .hero { padding: clamp(40px, 6vw, 88px) 0 clamp(28px, 4vw, 48px); }
+.home .hero h1 { font-size: clamp(3rem, 1.6rem + 6vw, 5.75rem); }
+.home .sec { padding-bottom: 16px; }
+.home .hero + .wrap > .sec:first-child { border-top: 0; padding-top: 8px; }
+.products { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.product { position: relative; display: grid; margin: 0; border: 1px solid var(--line); border-radius: 24px;
+  overflow: hidden; background: var(--bg); }
+.product.has-media { grid-column: 1 / -1; }
+.product .ptext { padding: clamp(24px, 4vw, 56px); align-self: center; }
+.product .picon { display: block; border-radius: 15px; }
+.product h3 { margin: 24px 0 0; font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; }
 .product h3 a { color: var(--fg); text-decoration: none; }
-.product h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens the product */
+.product h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole tile opens the product */
 .product h3 a:focus-visible { outline: none; }
-.product:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
-.product:hover h3 a { text-decoration: underline; }
+.product:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
+.product:hover { border-color: var(--accent); }
+.product:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
 .product p { margin: 0; }
-.product .tagline { font-weight: 600; }
-.product .summary, .product .platforms { color: var(--muted); }
-.product .platforms { font-size: .9rem; margin-top: 4px; }
+.product .tagline { margin-top: 8px; font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); font-weight: 600; color: var(--accent); }
+.product .summary { margin-top: 16px; color: var(--muted); max-width: 46ch; }
+.product .platforms { margin-top: 16px; font-size: .95rem; color: var(--muted); }
+.product:not(.has-media) h3 { font-size: 1.6rem; }
+.product:not(.has-media) .tagline { font-size: 1.15rem; }
+.pshot { display: flex; justify-content: center; align-items: center; padding: 32px 24px; }
+.pshot picture { display: block; width: min(240px, 100%); flex: none; }
+@media (min-width: 48rem) {
+  .product.has-media { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .pshot { padding: 40px 32px; }
+  .pshot picture { width: min(280px, 100%); }
+}
+.home .about p { max-width: var(--measure); }
 
 /* The blog list */
-.posts { list-style: none; padding: 0; margin: 8px 0 0; border-top: 1px solid var(--line); }
-.posts .post { padding: 16px 0; border-bottom: 1px solid var(--line); }
-.posts .post h2 { margin: 0 0 4px; font-size: 1.2rem; line-height: 1.4; border: 0; padding: 0; }
+.posts { list-style: none; padding: 0; margin: 8px 0 0; border-top: 1px solid var(--line); max-width: var(--measure); }
+.posts .post { padding: 20px 0; border-bottom: 1px solid var(--line); }
+.posts .post h2 { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.4; letter-spacing: -.01em; }
 .posts .post p { margin: 0; }
 .post .meta, .posts .meta { color: var(--muted); font-size: .9rem; }
-.blog h1 { margin-top: 32px; }
+.blog h1 { margin-top: 48px; }
 .blog .feed { margin-top: 20px; font-size: .9rem; }
 
-/* Text pages (privacy, support) */
-.note .appicon { display: block; margin: 32px 0 0; border-radius: 22px; }
-.note .appicon + h1 { margin-top: 16px; }
-.text h1 { margin-top: 32px; }
-.text h2 { padding-top: 16px; border-top: 1px solid var(--line); }
+/* Text pages (privacy, support, About, the note on the icon, a post): one column of readable width */
+.text { max-width: var(--measure); }
+.text.sections { max-width: none; }
+.text.sections > h1, .text.sections > p { max-width: var(--measure); }
+.text h1 { margin-top: 48px; }
+.text > h2 { padding-top: 24px; border-top: 1px solid var(--line); font-size: clamp(1.4rem, 1.25rem + .6vw, 1.65rem); }
 .text h1 + p, .text h1 + h2 { margin-top: 0; }
+.text.sections > h1 + p { font-size: 1.15rem; }
+.note .appicon { display: block; margin: 48px 0 0; border-radius: 22px; }
+.note .appicon + h1 { margin-top: 20px; }
 
 /* Tables: scroll inside their box; with 3+ columns, one card per row on a phone */
 .table { overflow-x: auto; margin: 16px 0 20px; }
@@ -181,9 +276,12 @@ th { font-weight: 600; border-bottom: 2px solid var(--line); }
   .stack td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 600; color: var(--muted); }
 }
 
-footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-footer.site .wrap { padding-top: 20px; padding-bottom: 32px; }
-footer.site p { margin: 0 0 6px; }
+footer.site { border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .9rem; }
+footer.site .wrap { padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; justify-content: space-between;
+  gap: 8px 32px; }
+footer.site p { margin: 0; }
 footer.site a { color: var(--muted); }
+footer.site a:hover { color: var(--fg); }
 
 ul.plain { list-style: none; padding: 0; }
+body[class="404"] h1 { margin-top: 64px; }
