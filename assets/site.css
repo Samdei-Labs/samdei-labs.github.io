@@ -131,6 +131,14 @@ html:lang(km) .hero .ptag { line-height: 1.7; }
 .hero .platforms { margin: 16px 0 0; color: var(--muted); font-size: .95rem; }
 @media (min-width: 56rem) {
   .hero .has-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 64px; align-items: center; }
+  /* A first screen with the example card but without the screenshot (product.toml [media] section = "…": it is in
+     that section instead): the sections' columns and their rule, the example card on the left, the lead on the right */
+  .hero .wrap:not(.has-media) .htext:has(> .example) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+    column-gap: 64px; grid-auto-flow: row dense; }
+  .hero .wrap:not(.has-media) .htext:has(> .example) > * { grid-column: 1 / -1; }
+  .hero .wrap:not(.has-media) .htext:has(> .example) > .hbody { grid-column: 2; }
+  .hero .wrap:not(.has-media) .htext:has(> .example) > .example { grid-column: 1; align-self: start; margin-top: 32px; }
+  .hero .wrap:not(.has-media) .htext:has(> .example) .intro { margin-top: 32px; }
 }
 
 /* The example, drawn like the keyboard's candidate card (#40 design B): what you type, then the Khmer on a card with
@@ -154,11 +162,14 @@ html:lang(km) .hero .ptag { line-height: 1.7; }
   box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 28px 48px -20px rgba(4, 16, 38, .7); }
 @media (max-width: 55.99rem) { .media { margin-top: 40px; } .media picture { max-width: 300px; } }
 
-/* A section's own screenshot (product.toml [media.<name>]: the Read tab under "Read in Khmer"), on a smaller krama
-   panel under the section's heading. Its shape is the <img>'s width and height (height: auto), so a recording of
-   another shape needs no change here; the corners are a fixed radius for the same reason. */
-.smedia { margin: 24px 0 8px; padding: 24px; border-radius: 20px; display: flex; justify-content: center;
-  max-width: 26rem; }
+/* A section's figures, under its heading: the left column on a wide screen, above the items on a phone (build.py
+   group_sections). One rule for every section that has one (#102): a screenshot (product.toml [media] section =
+   "keyboard", [media.read]) on a smaller krama panel, or the examples of its items (.examples, below).
+   A screenshot's shape is the <img>'s width and height (height: auto), so a recording of another shape needs no change
+   here; the corners are a fixed radius for the same reason. */
+.shead > figure { margin: 24px 0 8px; max-width: 26rem; }
+.shead > figure + figure { margin-top: 16px; }
+.smedia { padding: 24px; border-radius: 20px; display: flex; justify-content: center; }
 .smedia picture { display: block; width: 100%; max-width: 340px; }
 .smedia img { display: block; width: 100%; height: auto; border-radius: 14px; background: #f2f2f7;
   box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 20px 36px -18px rgba(4, 16, 38, .6); }
@@ -187,19 +198,22 @@ p.button { margin: 18px 0 20px; }
 }
 @media (min-width: 56rem) {
   .sec.has-items { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 0 64px; }
-  .sec.has-items .items { margin-top: 6px; }
+  .sec.has-items .items { margin-top: 6px; align-content: start; }   /* packed under the heading's line, never
+     stretched to the height of the figures beside them */
   .shead { position: sticky; top: 24px; align-self: start; }
+  .shead:has(> figure) { position: static; }    /* a figure scrolls with the page: never stuck with its bottom cut off */
 }
 .item { border-top: 1px solid var(--line); padding-top: 18px; }
 .item h3 { margin: 0 0 8px; }
 .item p { margin: 0 0 10px; color: var(--muted); }
-.item:has(.pairs) { grid-column: 1 / -1; }
 /* the one item the overview marks {#private}: no data leaves the device, the keyboard needs no Full Access */
 .item:has(> h3#private) { border: 0; padding: 22px 24px 14px; border-radius: 18px; background: var(--ink); }
 .item:has(> h3#private) h3, .item:has(> h3#private) p { color: #ffffff; }
 .item:has(> h3#private) a { color: #ffffff; }
 
-/* Examples: `romanized` → Khmer, one per row, the three columns aligned (build.py: a list of such lines) */
+/* Examples: `romanized` → Khmer, one per row, the three columns aligned (build.py: a list of such lines). As a section's
+   figure (.examples: the overview's items) each takes two lines in its narrow column, the romanized, then → and the
+   Khmer, so every example card reads the same at every width. */
 .pairs { list-style: none; margin: 16px 0 12px; padding: 4px 20px; display: grid;
   grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); column-gap: 16px;
   background: var(--soft); border: 1px solid var(--line); border-radius: 16px; }
@@ -212,6 +226,18 @@ p.button { margin: 18px 0 20px; }
 .pairs.long, .pairs.long li { grid-template-columns: auto minmax(0, 1fr); }
 .pairs.long li { display: grid; row-gap: 2px; }
 .pairs.long code { grid-column: 1 / -1; }
+.examples .pairs { margin: 0; }
+.examples .pairs, .examples .pairs li { grid-template-columns: auto minmax(0, 1fr); }
+.examples .pairs li { row-gap: 2px; }
+.examples .pairs code { grid-column: 1 / -1; }
+/* Each example figure is in two places (build.py), one shown at a time: in the section's head on a wide screen (the
+   left column), and right after its own item's text below that, where its sentence's colon points at it (#102 §20). */
+.item > .examples { margin: 6px 0 8px; max-width: 26rem; }
+@media (max-width: 55.99rem) {
+  .shead > .examples { display: none; }
+  .item:has(> .examples) { grid-column: 1 / -1; }
+}
+@media (min-width: 56rem) { .item > .examples { display: none; } }
 @media (max-width: 39.99rem) {
   .pairs, .pairs li { grid-template-columns: auto minmax(0, 1fr); }
   .pairs { padding: 4px 16px; }
