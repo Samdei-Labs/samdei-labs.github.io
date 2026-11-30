@@ -52,7 +52,7 @@ html:lang(km) body { font-size: 18px; line-height: 1.85; }
       transparent calc(10 * var(--k)) calc(14 * var(--k)), var(--stripe-thin) calc(14 * var(--k)) calc(15 * var(--k)),
       transparent calc(15 * var(--k)) calc(20 * var(--k)));
 }
-.media.krama, .pshot.krama { --k: 1.5px; }      /* a larger weave on the panels behind the screenshots */
+.media.krama, .pshot.krama, .smedia.krama { --k: 1.5px; }    /* a larger weave on the panels behind the screenshots */
 body::before, body::after { content: ""; display: block; height: 6px; }
 
 .wrap { max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
@@ -103,7 +103,7 @@ header.site .menu a[aria-current] { color: var(--fg); font-weight: 600; }
   header.site .menu { order: 3; flex-basis: 100%; padding-bottom: 12px; }
 }
 
-/* A product's bar: its tabs (Overview, Support, Privacy); on its other pages also a small icon and its name. */
+/* A product's bar: its tabs (Overview, Install, Support, Privacy); on its other pages also a small icon and its name. */
 .phead { border-bottom: 1px solid var(--line); }
 .phead .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; }
 .phead .pid { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
@@ -153,6 +153,24 @@ html:lang(km) .hero .ptag { line-height: 1.7; }
 .media img, .pshot img { display: block; width: 100%; height: auto; border-radius: 10% / 6.2%; background: #f2f2f7;
   box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 28px 48px -20px rgba(4, 16, 38, .7); }
 @media (max-width: 55.99rem) { .media { margin-top: 40px; } .media picture { max-width: 300px; } }
+
+/* A section's own screenshot (product.toml [media.<name>]: the Read tab under "Read in Khmer"), on a smaller krama
+   panel under the section's heading. Its shape is the <img>'s width and height (height: auto), so a recording of
+   another shape needs no change here; the corners are a fixed radius for the same reason. */
+.smedia { margin: 24px 0 8px; padding: 24px; border-radius: 20px; display: flex; justify-content: center;
+  max-width: 26rem; }
+.smedia picture { display: block; width: 100%; max-width: 340px; }
+.smedia img { display: block; width: 100%; height: auto; border-radius: 14px; background: #f2f2f7;
+  box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 20px 36px -18px rgba(4, 16, 38, .6); }
+
+/* A link drawn as a button: the Install page's downloads ([text](url){.button}), the overview's and the home tile's
+   Install. The indigo and white of the rest of the site, no other colour. */
+.button a, a.button { display: inline-block; padding: 10px 22px; border-radius: 10px; background: var(--accent);
+  color: var(--on-accent); font-weight: 600; text-decoration: none; line-height: 1.4; }
+.button a:hover, a.button:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+p.button { margin: 18px 0 20px; }
+.hero .cta { margin: 24px 0 0; }
+.product .cta { position: relative; z-index: 1; margin-top: 24px; }    /* above the link that covers the tile */
 
 /* Sections (the overview, About): a heading, and a grid of short items (### in the Markdown) next to it on a wide
    screen. Sections without items stay plain text; on the overview the last few sit side by side. */
@@ -253,7 +271,14 @@ html:lang(km) .hero .ptag { line-height: 1.7; }
 .blog h1 { margin-top: 48px; }
 .blog .feed { margin-top: 20px; font-size: .9rem; }
 
-/* Text pages (privacy, support, About, the note on the icon, a post): one column of readable width */
+/* A block still in another language (::: en … ::: in a Khmer page, until it is translated): marked with the
+   language's name, set in that language (lang) */
+.other-lang { margin: 0 0 16px; padding: 2px 0 2px 16px; border-left: 3px solid var(--line); }
+.other-lang::before { content: attr(data-label); display: block; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.other-lang > :first-child { margin-top: 4px; }
+.other-lang > :last-child { margin-bottom: 4px; }
+
+/* Text pages (privacy, support, About, the note on the icon, a post, Install): one column of readable width */
 .text { max-width: var(--measure); }
 .text.sections { max-width: none; }
 .text.sections > h1, .text.sections > p { max-width: var(--measure); }
@@ -262,6 +287,9 @@ html:lang(km) .hero .ptag { line-height: 1.7; }
 .text h1 + p, .text h1 + h2 { margin-top: 0; }
 .text.sections > h1 + p { font-size: 1.15rem; }
 .note .appicon { display: block; margin: 48px 0 0; border-radius: 22px; }
+.install ol { padding-left: 1.6em; }
+.install ol > li { margin: 8px 0; padding-left: 4px; }
+.install > h3 { margin-top: 32px; }
 .note .appicon + h1 { margin-top: 20px; }
 
 /* Tables: scroll inside their box; with 3+ columns, one card per row on a phone */
