@@ -1,0 +1,189 @@
+/* Samdei Labs site. Direction A "Plain" with B's candidate-card example (the user's choice, 2026-11-30): a white page,
+   one accent (the apps' navy), the krama check only as a thin band at the top and in the icons. Fonts: the visitor's own, plus our Khmer font (same origin, Khmer characters only,
+   so pages without Khmer never download it). Nothing here loads from another site. */
+
+@font-face {
+  font-family: "Samdei Khmer";
+  src: url("/assets/fonts/NotoSansKhmer.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+}
+
+:root {
+  --bg: #ffffff; --fg: #16181d; --muted: #545b67; --line: #e1e4e9; --soft: #f4f5f7; --card: #ffffff;
+  --accent: #1f4e8c; --on-accent: #ffffff; --krama: #1f4e8c;
+  --stripe-wide: rgba(255, 255, 255, .10); --stripe-thin: rgba(255, 255, 255, .16);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111215; --fg: #ececef; --muted: #a4a9b2; --line: #2a2d33; --soft: #1b1d21; --card: #25282e;
+    --accent: #8db4ea; --on-accent: #0f2440; --krama: #1f4e8c;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.65 "Samdei Khmer", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP",
+    "Khmer Sangam MN", "Khmer UI", "Noto Sans Khmer", sans-serif;
+  overflow-wrap: break-word;
+}
+:lang(km) { letter-spacing: 0; }
+html:lang(km) body { font-size: 18px; line-height: 1.85; }
+html:lang(km) h1, html:lang(km) h2, html:lang(km) h3 { line-height: 1.5; }
+[lang="km"] { line-height: 1.9; }
+
+/* The krama check: navy with white stripes, as in the app icon (#40). */
+.krama, body::before {
+  background-color: var(--krama);
+  background-image:
+    repeating-linear-gradient(90deg, transparent 0 4px, var(--stripe-wide) 4px 10px, transparent 10px 14px,
+      var(--stripe-thin) 14px 15px, transparent 15px 20px),
+    repeating-linear-gradient(0deg, transparent 0 4px, var(--stripe-wide) 4px 10px, transparent 10px 14px,
+      var(--stripe-thin) 14px 15px, transparent 15px 20px);
+}
+body::before { content: ""; display: block; height: 6px; }
+
+.wrap { max-width: 46rem; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 40rem) { .wrap { padding: 0 24px; } }
+
+a { color: var(--accent); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+.skip { position: absolute; left: 8px; top: -100px; padding: 8px 12px; background: var(--bg); z-index: 1; }
+.skip:focus { top: 8px; }
+
+header.site .wrap { display: flex; align-items: center; gap: 12px; min-height: 56px; }
+header.site .brand { font-weight: 700; font-size: 1.05rem; color: var(--fg); text-decoration: none; }
+header.site .langs { margin-left: auto; display: flex; gap: 12px; font-size: .95rem; }
+/* The site menu: next to the language link on a wide screen; on a phone its own row under the brand. */
+header.site .wrap { flex-wrap: wrap; }
+header.site .menu { display: flex; gap: 20px; font-size: .95rem; }
+header.site .menu a { color: var(--muted); text-decoration: none; }
+header.site .menu a:hover { color: var(--fg); text-decoration: underline; }
+header.site .menu a[aria-current] { color: var(--fg); font-weight: 600; }
+@media (min-width: 40rem) {
+  header.site .menu { margin-left: auto; }
+  header.site .langs { margin-left: 0; padding-left: 16px; border-left: 1px solid var(--line); }
+}
+@media (max-width: 39.99rem) {
+  header.site .wrap { row-gap: 0; }
+  header.site .menu { order: 3; flex-basis: 100%; padding-bottom: 10px; }
+}
+
+/* The product block (#102): icon, name and tagline once, the tabs under them. Large on the overview, small elsewhere. */
+.phead { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.phead .pid { display: flex; align-items: center; gap: 12px; padding-top: 14px; }
+.phead.big .pid { gap: 16px; padding-top: 24px; }
+.phead img { border-radius: 9px; flex: none; }
+.phead.big img { border-radius: 15px; }
+.phead h1 { margin: 0; font-size: 1.75rem; }
+.phead .ptag { margin: 0; color: var(--muted); font-weight: 500; }
+.phead .pname { font-weight: 700; font-size: 1.1rem; color: var(--fg); text-decoration: none; }
+.phead .tabs { display: flex; gap: 22px; margin-top: 12px; }
+.phead .tabs a { padding: 6px 0 9px; color: var(--muted); text-decoration: none; font-size: .95rem;
+  border-bottom: 2px solid transparent; }
+.phead .tabs a:hover { color: var(--fg); }
+.phead .tabs a[aria-current="page"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }
+
+/* A tagline breaks only between its phrases (build.py nowrap_phrases), never inside a Khmer phrase. */
+.nowrap { white-space: nowrap; }
+
+main { padding-top: 0; padding-bottom: 56px; }
+h1 { font-size: 2.1rem; line-height: 1.2; letter-spacing: -.01em; margin: 32px 0 12px; }
+h2 { font-size: 1.35rem; line-height: 1.3; margin: 40px 0 8px; }
+h3 { font-size: 1.1rem; line-height: 1.35; margin: 28px 0 6px; }
+p, ul, ol { margin: 0 0 14px; }
+ul, ol { padding-left: 1.4em; }
+li { margin: 4px 0; }
+li > ul, li > ol { margin: 4px 0 0; }
+code { font: .9em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft);
+  padding: .1em .35em; border-radius: 5px; overflow-wrap: anywhere; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+pre code { padding: 0; background: none; }
+strong { font-weight: 650; }
+
+/* Hero */
+.hero { padding: 8px 0 8px; }
+.overview .hero .intro { margin-top: 24px; }
+.hero .lead { font-size: 1.3rem; line-height: 1.45; font-weight: 600; margin-bottom: 10px; }
+.home .hero h1 { margin-top: 48px; }
+.home .hero .lead { color: var(--muted); font-weight: 400; }
+
+/* The example, drawn like the keyboard's candidate card (#40 design B): what you type, then the Khmer on a card with
+   the navy line under it. */
+.example { margin: 24px 0 8px; padding: 14px; max-width: 26rem; background: var(--soft); border: 1px solid var(--line);
+  border-radius: 14px; }
+.example dl { margin: 0; }
+.example dt { color: var(--muted); font-size: .8rem; }
+.example dd { margin: 0; }
+.example .from { font: 1.05rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-bottom: 10px; }
+.example .to { margin-top: 4px; padding: 6px 14px 4px; background: var(--card); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: inset 0 -3px 0 var(--accent); font-size: 1.6rem; line-height: 1.7; }
+
+/* The overview's image (product.toml [media], #102 round 5): one still or short loop of the app, next to the example card
+   on a wide screen, under it on a phone. The animated version is offered only without prefers-reduced-motion (build.py
+   writes it as a <picture> <source>), so it never moves for visitors who asked for less motion. */
+.media { margin: 16px 0 8px; }
+.media img { display: block; width: 100%; max-width: 260px; height: auto; border-radius: 18px;
+  border: 1px solid var(--line); background: var(--soft); }
+@media (min-width: 46rem) {
+  .overview .hero .has-media { display: grid; grid-template-columns: minmax(0, 26rem) 220px; column-gap: 24px;
+    justify-content: space-between; align-items: start; }
+  .overview .hero .has-media .intro { grid-column: 1 / -1; }
+  .overview .hero .has-media .media { margin-top: 24px; }
+}
+
+/* Top page: the products */
+.products { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.product { display: flex; gap: 16px; align-items: flex-start; padding: 20px 0; border-bottom: 1px solid var(--line); position: relative; }
+.product img { flex: none; border-radius: 13px; }
+.product h3 { margin: 0 0 2px; font-size: 1.2rem; }
+.product h3 a { color: var(--fg); text-decoration: none; }
+.product h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole row opens the product */
+.product h3 a:focus-visible { outline: none; }
+.product:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+.product:hover h3 a { text-decoration: underline; }
+.product p { margin: 0; }
+.product .tagline { font-weight: 600; }
+.product .summary, .product .platforms { color: var(--muted); }
+.product .platforms { font-size: .9rem; margin-top: 4px; }
+
+/* The blog list */
+.posts { list-style: none; padding: 0; margin: 8px 0 0; border-top: 1px solid var(--line); }
+.posts .post { padding: 16px 0; border-bottom: 1px solid var(--line); }
+.posts .post h2 { margin: 0 0 4px; font-size: 1.2rem; line-height: 1.4; border: 0; padding: 0; }
+.posts .post p { margin: 0; }
+.post .meta, .posts .meta { color: var(--muted); font-size: .9rem; }
+.blog h1 { margin-top: 32px; }
+.blog .feed { margin-top: 20px; font-size: .9rem; }
+
+/* Text pages (privacy, support) */
+.note .appicon { display: block; margin: 32px 0 0; border-radius: 22px; }
+.note .appicon + h1 { margin-top: 16px; }
+.text h1 { margin-top: 32px; }
+.text h2 { padding-top: 16px; border-top: 1px solid var(--line); }
+.text h1 + p, .text h1 + h2 { margin-top: 0; }
+
+/* Tables: scroll inside their box; with 3+ columns, one card per row on a phone */
+.table { overflow-x: auto; margin: 16px 0 20px; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; border-bottom: 2px solid var(--line); }
+@media (max-width: 40rem) {
+  .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .stack tr { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; margin-bottom: 12px; }
+  .stack td { display: block; border: 0; padding: 6px 0; }
+  .stack td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 600; color: var(--muted); }
+}
+
+footer.site { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+footer.site .wrap { padding-top: 20px; padding-bottom: 32px; }
+footer.site p { margin: 0 0 6px; }
+footer.site a { color: var(--muted); }
+
+ul.plain { list-style: none; padding: 0; }
