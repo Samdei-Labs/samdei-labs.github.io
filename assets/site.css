@@ -52,7 +52,7 @@ html:lang(km) body { font-size: 18px; line-height: 1.85; }
       transparent calc(10 * var(--k)) calc(14 * var(--k)), var(--stripe-thin) calc(14 * var(--k)) calc(15 * var(--k)),
       transparent calc(15 * var(--k)) calc(20 * var(--k)));
 }
-.media.krama, .pshot.krama, .smedia.krama { --k: 1.5px; }    /* a larger weave on the panels behind the screenshots */
+.media.krama, .pshot.krama, .smedia.krama, .pr-video-frame.krama { --k: 1.5px; }    /* a larger weave on the panels behind the screenshots */
 body::before, body::after { content: ""; display: block; height: 6px; }
 
 .wrap { max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
@@ -248,10 +248,36 @@ p.button { margin: 18px 0 20px; }
 @media (min-width: 56rem) {
   .sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
   .sections > * { grid-column: 1 / -1; }
-  .sections > .sec:not(.has-items) { grid-column: auto; }
-  .sections > .sec:not(.has-items) > h2 { font-size: 1.15rem; letter-spacing: -.005em; margin-bottom: 10px; }
-  .sections > .sec:not(.has-items) ul { padding-left: 1.1em; }
+  .sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) { grid-column: auto; }
+  .sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) > h2 { font-size: 1.15rem; letter-spacing: -.005em; margin-bottom: 10px; }
+  .sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) ul { padding-left: 1.1em; }
 }
+
+/* Four pillars right below the hero (overview ## ... {#why}): a responsive 2x2 grid of --soft cards (#122). */
+.pillars-sec { padding-bottom: 24px; }
+.pillars-sec > h2, .pillars-sec .other-lang > h2 { margin-top: 0; margin-bottom: 24px; }
+.pillars-sec .other-lang { margin-bottom: 0; }
+.pillars { display: grid; gap: 20px; grid-template-columns: 1fr; }
+@media (min-width: 40rem) {
+  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+}
+.pillar { background: var(--soft); border: 1px solid var(--line); border-top: 3px solid var(--accent);
+  border-radius: 16px; padding: 22px 24px 20px; }
+.pillar h3 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.35; color: var(--fg); }
+.pillar p { margin: 0; color: var(--muted); font-size: .98rem; }
+.pillar p + p { margin-top: 10px; }
+.pillar code { background: var(--card); border: 1px solid var(--line); }
+
+/* Self-hosted PR video section (product.toml [video]; omitted when not configured). Zero external trackers (#122). */
+.pr-video { padding-bottom: 24px; }
+.pr-video > h2 { margin: 0 0 12px; }
+.pr-video-cap { color: var(--muted); max-width: var(--measure); margin: 0 0 24px; }
+.pr-video-frame { margin: 0; padding: clamp(20px, 4vw, 40px) 24px; border-radius: 24px; display: flex;
+  justify-content: center; align-items: center; }
+.pr-video video { display: block; width: 100%; max-width: 52rem; height: auto; max-height: 75vh;
+  border-radius: 14px; background: #0b111c;
+  box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 24px 44px -20px rgba(4, 16, 38, .65); }
+.pr-video.portrait video { max-width: 340px; }
 
 /* The home page: the site's name and what it is, then the products as tiles. A product with a screenshot is a large
    tile with its screenshot on a krama panel; more products would follow as smaller tiles. */
