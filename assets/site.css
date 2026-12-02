@@ -339,3 +339,9 @@ footer.site a:hover { color: var(--fg); }
 
 ul.plain { list-style: none; padding: 0; }
 body[class="404"] h1 { margin-top: 64px; }
+
+/* The donation card (#115, About "Support our work"): the bank's KHQR card as it is, under the section's heading (the
+   left column on a wide screen, above the items on a phone, like an overview section's image). No panel behind it:
+   the card is its own; its corners are the card's. */
+.donate img { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--line); }
