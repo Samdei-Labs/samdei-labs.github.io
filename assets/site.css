@@ -508,7 +508,6 @@ html:lang(km) footer.site p { font-size: 14px; line-height: 1.8; }
   .brand-mark { width: 24px; height: 24px; }
   header.site .langs { padding-left: 13px; }
   header.site .menu { gap: 14px; }
-  header.site .menu a[href^="/about/"] { display: none; }
   .hero.lab .wrap, .home-story, .page-head .wrap, .article-head .wrap, .sec-head, .home-products .product,
   .posts .post, .catalog .ptext { grid-template-columns: minmax(0, 1fr); }
   .hero-copy, .lab-atlas, .home-products .ptext, .home-products .example, .sec-head h2, .sec-head p, .story-mark,
