@@ -129,7 +129,7 @@ header.site { border-bottom: 1px solid var(--line); }
 header.site .wrap { min-height: 76px; display: flex; align-items: center; gap: 24px; }
 header.site .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-size: 18px;
   font-weight: 650; text-decoration: none; white-space: nowrap; }
-.brand-mark { width: 25px; height: 32px; flex: none; }
+.brand-mark { width: 28px; height: 28px; display: block; flex: none; }
 header.site .menu { display: flex; align-items: center; gap: 24px; margin-left: auto; }
 header.site .menu a, header.site .langs a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted);
   font-size: 14px; font-weight: 560; text-decoration: none; white-space: nowrap; }
@@ -505,7 +505,7 @@ html:lang(km) footer.site p { font-size: 14px; line-height: 1.8; }
 }
 @media (max-width: 760px) {
   header.site .brand { font-size: 17px; }
-  .brand-mark { width: 22px; height: 29px; }
+  .brand-mark { width: 24px; height: 24px; }
   header.site .langs { padding-left: 13px; }
   header.site .menu { gap: 14px; }
   header.site .menu a[href^="/about/"] { display: none; }
