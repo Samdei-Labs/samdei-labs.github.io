@@ -65,6 +65,7 @@ body {
 html:lang(km) body { font-family: var(--font-khmer), var(--font-latin), system-ui, sans-serif; font-size: 18px; line-height: 1.9; }
 [lang="en"] { font-family: var(--font-latin), var(--font-khmer), system-ui, sans-serif; }
 [lang="km"] { font-family: var(--font-khmer), var(--font-latin), system-ui, sans-serif; line-height: 1.9; letter-spacing: 0; }
+[lang="ja"] { font-family: "Hiragino Sans", "Yu Gothic", system-ui, sans-serif; line-height: 1.8; letter-spacing: 0; }
 :lang(km) { letter-spacing: 0; }
 img { max-width: 100%; height: auto; }
 
@@ -111,7 +112,7 @@ html:lang(km) .meta, html:lang(km) .platforms { font-size: 16px; line-height: 1.
 .nowrap { white-space: nowrap; }
 
 /* Buttons: the Install button, the home page's two, the Install page's downloads ([text](url){.button}). */
-a.button, .button a { min-height: 46px; display: inline-flex; align-items: center; justify-content: center;
+a.button, .button a { min-height: 46px; display: inline-block; align-content: center; text-align: center;
   padding: 10px 19px; border: 1px solid var(--accent); border-radius: 3px; background: var(--accent);
   color: var(--on-accent); font-weight: 620; line-height: 1.4; text-decoration: none; }
 a.button:hover, .button a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
@@ -397,10 +398,10 @@ html:lang(km) .hero .intro { font-size: 18px; line-height: 1.95; }
 @media (min-width: 56rem) {
   div.sections { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 0; }
   div.sections > * { grid-column: 1 / -1; }
-  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) { grid-column: auto; padding-right: 40px; }
-  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video):last-child { padding-right: 0; }
-  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) > h2 { font-size: 23px; letter-spacing: -.01em; margin-bottom: 12px; }
-  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) ul { padding-left: 1.1em; }
+  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video):not(:has(> .other-lang)) { grid-column: auto; padding-right: 40px; }
+  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video):not(:has(> .other-lang)):last-child { padding-right: 0; }
+  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video):not(:has(> .other-lang)) > h2 { font-size: 23px; letter-spacing: -.01em; margin-bottom: 12px; }
+  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video):not(:has(> .other-lang)) ul { padding-left: 1.1em; }
 }
 
 /* Four pillars right below the first screen (overview ## … {#why}, #122): ruled features, two wide then two. */
@@ -428,6 +429,8 @@ html:lang(km) .hero .intro { font-size: 18px; line-height: 1.95; }
 .other-lang::before { content: attr(data-label); display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
 .other-lang > :first-child { margin-top: 4px; }
 .other-lang > :last-child { margin-bottom: 4px; }
+.sec > .other-lang { max-width: var(--measure); }
+.sec > .other-lang > h2 { margin: 0 0 18px; }
 
 /* Tables: scroll inside their box; with 3+ columns, one card per row on a phone */
 .table { overflow-x: auto; margin: 16px 0 20px; }
