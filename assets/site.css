@@ -1,138 +1,322 @@
-/* Samdei Labs site (#102 design, 2026-11-30). White and the krama's indigo, nothing else. The krama check is used in
-   a few places only: the band at the top and bottom of every page, the brand's mark, and the panel the app's screenshot
-   stands on (home tile, product hero). A wide canvas (1140 px) with text kept to a readable measure (about 68ch).
-   Fonts: the visitor's own for Latin, plus our Khmer font from this site (Khmer characters only, so pages without Khmer
-   never download it). No script, nothing loaded from another site. */
+/* Samdei Labs site, quiet grid v2 (#126; the owner's OK on the step-2c shots, 2026-12-20). A 12-column grid, square
+   rules instead of rounded cards, the krama check as a few structural fields (the brand mark, the lab atlas, the panels
+   behind the app's screenshots, the story's mark), and one type pairing for the whole site.
+   Typography: the class on <body> (site.toml typography): .t2 Fraunces + Noto Serif Khmer (default), .t1 Instrument
+   Sans + Noto Sans Khmer. Fonts are this site's own files (assets/fonts, SIL OFL 1.1); a browser downloads only the faces
+   a page draws with, and the Khmer faces only for Khmer characters (unicode-range). No script, nothing from another
+   site. Never letter-spacing on Khmer (it breaks the shaping). */
 
 @font-face {
-  font-family: "Samdei Khmer";
-  src: url("/assets/fonts/NotoSansKhmer.woff2") format("woff2");
-  font-weight: 400 600;
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces-latin.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif Khmer";
+  src: url("/assets/fonts/NotoSerifKhmer-full.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("/assets/fonts/InstrumentSans-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Khmer";
+  src: url("/assets/fonts/NotoSansKhmer-full.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
   font-display: swap;
   unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D, U+25CC;
 }
 
+/* Tokens. Text pairs meet WCAG AA (4.5:1) in both schemes: README "Colours". */
 :root {
-  --bg: #ffffff; --fg: #0e1726; --muted: #4a5466; --line: #dfe4ec; --soft: #f3f6fa; --card: #ffffff;
-  --accent: #1f4e8c; --on-accent: #ffffff; --krama: #1f4e8c; --ink: #173d70;
-  --stripe-wide: rgba(255, 255, 255, .10); --stripe-thin: rgba(255, 255, 255, .16);
-  --max: 71.25rem; --gutter: 16px; --measure: 68ch;
+  --bg: #f7f8fa; --surface: #ffffff; --soft: #eaf0f7; --ink: #101828; --muted: #475467;
+  --accent: #1f4e8c; --deep: #173d70; --on-accent: #ffffff; --line: #cbd5e1; --krama: #1f4e8c;
+  --font-latin: "Fraunces"; --font-khmer: "Noto Serif Khmer"; --display-weight: 590; --body-weight: 390;
+  --max: 1240px; --gutter: 18px; --measure: 66ch; --measure-km: 52ch;
   color-scheme: light dark;
 }
+.t1 { --font-latin: "Instrument Sans"; --font-khmer: "Noto Sans Khmer"; --display-weight: 640; --body-weight: 400; }
+.t2 { --font-latin: "Fraunces"; --font-khmer: "Noto Serif Khmer"; --display-weight: 590; --body-weight: 390; }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b111c; --fg: #e9eef6; --muted: #a9b3c4; --line: #243049; --soft: #111a2a; --card: #172238;
-    --accent: #93b8ec; --on-accent: #0b1a33; --krama: #1f4e8c; --ink: #173d70;
+    --bg: #0b111c; --surface: #131e2e; --soft: #17243a; --ink: #edf2f7; --muted: #b4c0d4;
+    --accent: #a8c8f2; --deep: #173d70; --on-accent: #0b111c; --line: #34445c;
   }
 }
-@media (min-width: 40rem) { :root { --gutter: 24px; } }
-@media (min-width: 56rem) { :root { --gutter: 32px; } }
+@media (min-width: 700px) { :root { --gutter: 32px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
-  margin: 0; background: var(--bg); color: var(--fg);
-  font: 17px/1.6 "Samdei Khmer", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
-    "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, "Noto Sans JP", "Noto Sans CJK JP",
-    "Khmer Sangam MN", "Khmer UI", "Noto Sans Khmer", sans-serif;
+  margin: 0; background: var(--bg); color: var(--ink);
+  font: var(--body-weight) 17px/1.65 var(--font-latin), var(--font-khmer), system-ui, sans-serif;
   overflow-wrap: break-word;
 }
-html:lang(km) body { font-size: 18px; line-height: 1.85; }
-[lang="km"] { line-height: 1.9; }
+html:lang(km) body { font-family: var(--font-khmer), var(--font-latin), system-ui, sans-serif; font-size: 18px; line-height: 1.9; }
+[lang="en"] { font-family: var(--font-latin), var(--font-khmer), system-ui, sans-serif; }
+[lang="km"] { font-family: var(--font-khmer), var(--font-latin), system-ui, sans-serif; line-height: 1.9; letter-spacing: 0; }
+:lang(km) { letter-spacing: 0; }
+img { max-width: 100%; height: auto; }
 
 /* The krama check: indigo with white stripes, as in the app icon (#40). */
-.krama, body::before, body::after, header.site .brand::before {
-  --k: 1px;      /* the check's scale: one step of its 20-step repeat */
+.krama {
   background-color: var(--krama);
   background-image:
-    repeating-linear-gradient(90deg, transparent 0 calc(4 * var(--k)), var(--stripe-wide) calc(4 * var(--k)) calc(10 * var(--k)),
-      transparent calc(10 * var(--k)) calc(14 * var(--k)), var(--stripe-thin) calc(14 * var(--k)) calc(15 * var(--k)),
-      transparent calc(15 * var(--k)) calc(20 * var(--k))),
-    repeating-linear-gradient(0deg, transparent 0 calc(4 * var(--k)), var(--stripe-wide) calc(4 * var(--k)) calc(10 * var(--k)),
-      transparent calc(10 * var(--k)) calc(14 * var(--k)), var(--stripe-thin) calc(14 * var(--k)) calc(15 * var(--k)),
-      transparent calc(15 * var(--k)) calc(20 * var(--k)));
+    repeating-linear-gradient(90deg, transparent 0 19px, #ffffff14 19px 47px, transparent 47px 66px, #ffffff26 66px 72px, transparent 72px 92px),
+    repeating-linear-gradient(0deg, transparent 0 19px, #ffffff14 19px 47px, transparent 47px 66px, #ffffff26 66px 72px, transparent 72px 92px);
 }
-.media.krama, .pshot.krama, .smedia.krama { --k: 1.5px; }    /* a larger weave on the panels behind the screenshots */
-body::before, body::after { content: ""; display: block; height: 6px; }
 
-.wrap { max-width: calc(var(--max) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
-
-a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-.skip { position: absolute; left: 8px; top: -100px; padding: 8px 12px; background: var(--bg); z-index: 1; }
-.skip:focus { top: 8px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.skip { position: absolute; top: -100px; left: 16px; z-index: 5; padding: 10px 14px; background: var(--surface); }
+.skip:focus { top: 12px; }
 
-/* Type: big, confident headings and a quiet body. Never letter-spacing on Khmer (it breaks the shaping). */
-h1, h2, h3 { font-weight: 700; color: var(--fg); }
-h1 { font-size: clamp(2rem, 1.55rem + 1.9vw, 2.75rem); line-height: 1.15; letter-spacing: -.02em; margin: 40px 0 16px; }
-h2 { font-size: clamp(1.55rem, 1.25rem + 1.3vw, 2.15rem); line-height: 1.2; letter-spacing: -.015em; margin: 48px 0 12px; }
-h3 { font-size: 1.15rem; line-height: 1.35; letter-spacing: -.005em; margin: 28px 0 6px; font-weight: 650; }
-:lang(km) { letter-spacing: 0; }
-html:lang(km) h1, html:lang(km) h2, html:lang(km) h3 { line-height: 1.55; }
-p, ul, ol { margin: 0 0 14px; }
+/* Type: a 1.333 scale for Latin, a quieter 1.25 for Khmer with more leading (README "Typography"). */
+h1, h2, h3, h4 { margin: 0; color: var(--ink); font-weight: var(--display-weight); text-wrap: balance; }
+h1 { font-size: clamp(40px, 5vw, 60px); line-height: 1.06; letter-spacing: -.025em; }
+h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.15; letter-spacing: -.02em; }
+h3 { font-size: 23px; line-height: 1.3; letter-spacing: -.01em; }
+h4 { font-size: 18px; line-height: 1.4; }
+html:lang(km) h1 { font-size: clamp(34px, 4.2vw, 48px); line-height: 1.48; letter-spacing: 0; }
+html:lang(km) h2 { font-size: clamp(27px, 3vw, 36px); line-height: 1.55; letter-spacing: 0; }
+html:lang(km) h3 { font-size: 21px; line-height: 1.65; letter-spacing: 0; }
+h1 [lang="km"], h2 [lang="km"], h3 [lang="km"] { line-height: inherit; }
+p, ul, ol { margin: 0 0 16px; }
 ul, ol { padding-left: 1.4em; }
 li { margin: 4px 0; }
 li > ul, li > ol { margin: 4px 0 0; }
-code { font: .9em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft);
-  padding: .1em .35em; border-radius: 5px; overflow-wrap: anywhere; }
-pre { background: var(--soft); padding: 12px 14px; border-radius: 8px; overflow-x: auto; }
+code { font: .88em/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft);
+  padding: .1em .35em; border-radius: 2px; overflow-wrap: anywhere; }
+pre { background: var(--soft); padding: 12px 14px; border-radius: 2px; overflow-x: auto; }
 pre code { padding: 0; background: none; }
 strong { font-weight: 650; }
+.lead { max-width: 58ch; color: var(--muted); font-size: clamp(19px, 1.6vw, 23px); line-height: 1.55; }
+html:lang(km) .lead { max-width: 48ch; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.9; }
+.meta, .platforms { color: var(--muted); font-size: 14px; line-height: 1.6; }
+html:lang(km) .meta, html:lang(km) .platforms { font-size: 16px; line-height: 1.85; }
 
 /* A tagline breaks only between its phrases (build.py nowrap_phrases), never inside a Khmer phrase. */
 .nowrap { white-space: nowrap; }
 
-/* The site bar: the brand (with a small krama mark) on the left; the menu and the language link on the right. On a
-   phone the menu gets its own row under the brand. */
+/* Buttons: the Install button, the home page's two, the Install page's downloads ([text](url){.button}). */
+a.button, .button a { min-height: 46px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 19px; border: 1px solid var(--accent); border-radius: 3px; background: var(--accent);
+  color: var(--on-accent); font-weight: 620; line-height: 1.4; text-decoration: none; }
+a.button:hover, .button a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+a.button.secondary { background: transparent; color: var(--accent); }
+p.button { margin: 18px 0 20px; }
+.cta { margin: 26px 0 0; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 30px 0 0; }
+
+/* The site bar: the brand with its krama mark, the sections, the language link. Below 1050 px the sections are a row
+   of their own; below 760 px About stays in the footer only so the phone menu fits on one line (no script). */
 header.site { border-bottom: 1px solid var(--line); }
-header.site .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 64px; }
-header.site .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem;
-  letter-spacing: -.01em; color: var(--fg); text-decoration: none; }
-header.site .brand::before { content: ""; width: 22px; height: 22px; border-radius: 6px; flex: none; }
-header.site .langs { margin-left: auto; display: flex; gap: 12px; font-size: .95rem; }
-header.site .menu { display: flex; gap: 24px; font-size: .95rem; }
-header.site .menu a { color: var(--muted); text-decoration: none; }
-header.site .menu a:hover { color: var(--fg); text-decoration: underline; }
-header.site .menu a[aria-current] { color: var(--fg); font-weight: 600; }
-@media (min-width: 40rem) {
-  header.site .menu { margin-left: auto; }
-  header.site .langs { margin-left: 8px; padding-left: 20px; border-left: 1px solid var(--line); }
-}
-@media (max-width: 39.99rem) {
-  header.site .menu { order: 3; flex-basis: 100%; padding-bottom: 12px; }
-}
+header.site .wrap { min-height: 76px; display: flex; align-items: center; gap: 24px; }
+header.site .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-size: 18px;
+  font-weight: 650; text-decoration: none; white-space: nowrap; }
+.brand-mark { width: 25px; height: 32px; flex: none; }
+header.site .menu { display: flex; align-items: center; gap: 24px; margin-left: auto; }
+header.site .menu a, header.site .langs a { min-height: 44px; display: inline-flex; align-items: center; color: var(--muted);
+  font-size: 14px; font-weight: 560; text-decoration: none; white-space: nowrap; }
+header.site .menu a:hover, header.site .langs a:hover { color: var(--ink); text-decoration: underline; }
+header.site .menu a[aria-current] { color: var(--ink); box-shadow: inset 0 -2px var(--accent); }
+header.site .langs { display: flex; gap: 12px; padding-left: 20px; border-left: 1px solid var(--line); }
+header.site .langs a { color: var(--ink); }
+html:lang(km) header.site .menu a, html:lang(km) header.site .langs a { font-size: 15px; line-height: 1.8; }
+header.site .menu a[lang="en"], header.site .langs a[lang="en"] { font-size: 14px; }
 
 /* A product's bar: its tabs (Overview, Install, Support, Privacy); on its other pages also a small icon and its name. */
 .phead { border-bottom: 1px solid var(--line); }
-.phead .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; }
-.phead .pid { display: flex; align-items: center; gap: 10px; padding: 10px 0; }
-.phead .pid img { border-radius: 7px; flex: none; }
-.phead .pname { font-weight: 650; color: var(--fg); text-decoration: none; }
+.phead .wrap { display: flex; align-items: center; gap: 0 32px; overflow-x: auto; }
+.phead .pid { display: flex; align-items: center; gap: 10px; padding: 9px 0; flex: none; }
+.phead .pid img { display: block; border-radius: 6px; }
+.phead .pname { color: var(--ink); font-weight: 650; text-decoration: none; white-space: nowrap; }
 .phead .pname:hover { text-decoration: underline; }
-.phead .tabs { display: flex; gap: 24px; margin-bottom: -1px; }
-.phead .tabs a { display: block; padding: 13px 0 11px; color: var(--muted); text-decoration: none; font-size: .95rem;
-  border-bottom: 2px solid transparent; }
-.phead .tabs a:hover { color: var(--fg); }
-.phead .tabs a[aria-current="page"] { color: var(--fg); font-weight: 600; border-bottom-color: var(--accent); }
+.phead .tabs { display: flex; gap: 28px; }
+.phead .tabs a { min-height: 47px; display: inline-flex; align-items: center; color: var(--muted); font-size: 14px;
+  text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; }
+.phead .tabs a:hover { color: var(--ink); }
+.phead .tabs a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
+html:lang(km) .phead .tabs a { font-size: 15px; line-height: 1.8; }
 
-main { padding-bottom: 72px; }
+body { min-height: 100vh; display: flex; flex-direction: column; }   /* a short page keeps the footer at the bottom */
+main { flex: 1 0 auto; padding-bottom: 80px; }
+.home main, .products main { padding-bottom: 0; }
 
-/* The first screen of the home page and of a product's overview */
-.hero { padding: clamp(40px, 7vw, 96px) 0 clamp(40px, 6vw, 80px); }
-.hero h1 { margin: 0; font-size: clamp(2.75rem, 1.7rem + 4.4vw, 4.5rem); line-height: 1.04; letter-spacing: -.035em; }
-.hero .lead { margin: 16px 0 0; font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.85rem); line-height: 1.35; color: var(--muted);
-  max-width: 30ch; }
-.hero .ptag { margin: 14px 0 0; font-size: clamp(1.3rem, 1.05rem + 1.1vw, 1.8rem); line-height: 1.35; font-weight: 600;
-  color: var(--accent); }
+/* Sections: a ruled top, a head (heading, and a short text in the right columns), then the content. */
+.sec { border-top: 1px solid var(--line); padding: clamp(48px, 7vw, 88px) 0 clamp(24px, 4vw, 48px); }
+.sec > h2, .shead > h2 { margin: 0 0 18px; }
+.sec > p, .shead > p { max-width: var(--measure); }
+html:lang(km) .sec > p, html:lang(km) .shead > p { max-width: var(--measure-km); }
+.shead > p { color: var(--muted); }
+.sec-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px 24px; align-items: end; margin-bottom: 40px; }
+.sec-head h2 { grid-column: 1 / 6; }
+.sec-head p { grid-column: 7 / 13; margin: 0; color: var(--muted); max-width: 60ch; }
+.sec-head h2 a { color: inherit; text-decoration: none; }
+.sec-head h2 a:hover { text-decoration: underline; }
+
+/* The home page's first screen (#126): what Samdei Labs is, and the lab's atlas of real collections, never a product
+   preview. */
+.hero.lab { padding: clamp(52px, 8vw, 108px) 0 clamp(56px, 8vw, 104px); }
+.hero.lab .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: center; }
+.hero-copy { grid-column: 1 / 8; }
+.hero.lab h1 { font-size: clamp(44px, 5.6vw, 71px); line-height: 1.04; letter-spacing: -.035em; }
+html:lang(km) .hero.lab h1 { font-size: clamp(36px, 4.5vw, 48px); line-height: 1.48; letter-spacing: 0; }
+.hero-copy .lead { margin: 30px 0 0; }
+.lab-atlas { grid-column: 8 / 13; min-height: 460px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(7, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.atlas-module { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; min-width: 0; padding: 22px; }
+.atlas-module h2 { font-size: 20px; line-height: 1.3; letter-spacing: -.01em; }
+html:lang(km) .atlas-module h2 { font-size: 19px; line-height: 1.6; }
+.atlas-module h2[lang="en"] { font-size: 20px; line-height: 1.3; }
+.atlas-module p, .atlas-module ul { margin: 0; color: var(--muted); font-size: 15px; }
+.atlas-module ul { list-style: none; padding: 0; }
+.atlas-module li { margin: 0; }
+html:lang(km) .atlas-module p, html:lang(km) .atlas-module ul { font-size: 15px; line-height: 1.85; }
+.atlas-module a { font-weight: 600; }
+.atlas-products { grid-column: 1 / 5; grid-row: 1 / 4; background: var(--soft); }
+.atlas-models { grid-column: 5 / 7; grid-row: 1 / 4; background-color: var(--deep); }   /* the krama on the deep blue: white
+   text stays 4.5:1 or more even where two light stripes cross */
+.atlas-research { grid-column: 1 / 4; grid-row: 4 / 8; background: var(--deep); }
+.atlas-datasets { grid-column: 4 / 7; grid-row: 4 / 8; background: var(--surface); }
+.atlas-models h2, .atlas-models p, .atlas-models a, .atlas-research h2, .atlas-research p, .atlas-research a { color: #ffffff; }
+
+/* Products on the home page: each with Install (its only action) and its typing example, the page's only product
+   visual. L8, the link to the products index, follows the products (only with 2 or more: build.py). */
+.products { list-style: none; padding: 0; margin: 0; }
+.product { margin: 0; }
+.home-products .product { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.home-products .product + .product { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--line); }
+.home-products .ptext { grid-column: 1 / 7; }
+.home-products .example { grid-column: 8 / 13; }
+.ptitle { display: flex; align-items: center; gap: 18px; }
+.picon { display: block; flex: none; width: 68px; height: 68px; border-radius: 15px; }
+.product h3, .product h2 { font-size: 30px; }
+.product h3 a, .product h2 a { color: var(--ink); text-decoration: none; }
+.product h3 a:hover, .product h2 a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.product .tagline { margin: 24px 0 12px; color: var(--accent); font-size: 23px; line-height: 1.5; font-weight: 610; }
+html:lang(km) .product .tagline { font-size: 22px; line-height: 1.7; }
+.product .summary { max-width: 58ch; margin: 0 0 12px; color: var(--muted); }
+.product .platforms { margin: 0; }
+.section-link { min-height: 44px; display: inline-flex; align-items: center; margin-top: 32px; font-weight: 620; }
+
+/* The typing example (product.toml [example]): what you type, then the Khmer it becomes, between two rules. The home
+   page's product entry and the overview's first screen. */
+.example { padding: 26px 0 30px; border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); }
+.example dl { margin: 0; }
+.example dt { margin: 0 0 6px; color: var(--muted); font-size: 13px; font-weight: 620; }
+html:lang(km) .example dt { font-size: 14px; line-height: 1.8; }
+.example dd { margin: 0; }
+.example .from { margin: 0 0 22px; font: 15px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.example .to { padding: 14px 0 0; border-top: 1px solid var(--line); color: var(--ink); font-size: 30px; line-height: 1.8; }
+.example::after { content: ""; display: block; width: 72px; height: 10px; margin-top: 24px; background-color: var(--krama);
+  background-image: repeating-linear-gradient(90deg, transparent 0 12px, #ffffff24 12px 24px, transparent 24px 30px); }
+
+/* Open research: one ruled row per collection (the menu's Models, Research and Datasets land on them). */
+.rows { border-top: 1px solid var(--ink); }
+.row { display: grid; grid-template-columns: 64px minmax(150px, .85fr) minmax(180px, 1.4fr) auto; gap: 24px;
+  align-items: center; min-height: 98px; padding: 22px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 16px; }
+.row .index { color: var(--muted); font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.row h3 { font-size: 23px; }
+.row p { margin: 0; color: var(--muted); }
+.row a { font-weight: 620; }
+.home .rows .row:last-child, .home .posts .post:last-child { border-bottom: 0; }
+
+/* Posts: dated rows (the blog page, the home page's Blog section). */
+.posts { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.posts .post { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 8px 24px; margin: 0;
+  padding: 26px 0; border-bottom: 1px solid var(--line); }
+.posts .meta { grid-column: 1 / 4; margin: 4px 0 0; }
+.posts .post-body { grid-column: 4 / 12; }
+.posts h2, .posts h3 { margin: 0 0 10px; font-size: clamp(23px, 2.6vw, 32px); line-height: 1.25; }
+html:lang(km) .posts h2, html:lang(km) .posts h3 { line-height: 1.6; }
+.posts .post-body p { max-width: 68ch; margin: 0; color: var(--muted); }
+.feed { margin: 24px 0 0; font-size: 15px; }
+
+/* The krama story, last on the home page, just above the footer. */
+.home-story { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding-bottom: clamp(56px, 7vw, 88px); }
+.story-mark { grid-column: 1 / 4; min-height: 360px; }
+.story-copy { grid-column: 5 / 12; align-self: center; }
+.story-copy h2 { margin-bottom: 26px; }
+.story-copy h2 a { color: inherit; text-decoration: none; }
+.story-copy h2 a:hover { text-decoration: underline; }
+.story-copy p { max-width: 64ch; font-size: 18px; line-height: 1.75; }
+html:lang(km) .story-copy p { max-width: var(--measure-km); font-size: 19px; line-height: 1.95; }
+
+/* A page's head: the products index, the blog, 404. */
+.page-head { padding: clamp(48px, 6vw, 72px) 0 clamp(36px, 4vw, 52px); }
+.page-head .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 18px 24px; align-items: end; }
+.page-head h1 { grid-column: 1 / 7; }
+.page-head .lead { grid-column: 8 / 13; margin: 0; font-size: 18px; line-height: 1.65; }
+html:lang(km) .page-head .lead { font-size: 18px; line-height: 1.9; }
+.catalog { padding-bottom: 80px; }
+.catalog .product { padding: 34px 0; border-top: 1px solid var(--ink); }
+.catalog .product:last-child { border-bottom: 1px solid var(--ink); }
+.catalog .ptext { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
+.catalog .ptitle { display: contents; }
+.catalog .picon { grid-column: 1 / 3; grid-row: 1 / span 4; }
+.catalog .ptitle h2, .catalog .ptext > p { grid-column: 3 / 9; }
+.catalog .ptitle h2 { align-self: center; min-height: 68px; display: flex; align-items: center; }
+.catalog .ptext > .cta { grid-column: 10 / 13; grid-row: 1; justify-self: end; margin: 0; }
+.catalog .tagline { margin: 18px 0 8px; font-size: 20px; }
+.ulplain, ul.plain { list-style: none; padding: 0; }
+
+/* The article shell (#126): krama, About, Install, Support, Privacy, a post of our own. The head (a short meta line
+   left, the title and an abstract right) above a rule, then the body in one readable column under the title. */
+.article-head { padding: clamp(44px, 6vw, 68px) 0 clamp(36px, 5vw, 56px); border-bottom: 1px solid var(--ink); }
+.article-head .wrap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 24px; }
+.article-meta { grid-column: 1 / 4; margin: 10px 0 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+html:lang(km) .article-meta { font-size: 16px; line-height: 1.85; }
+.article-title { grid-column: 4 / 13; }
+.article-title h1 { max-width: 22ch; }
+html:lang(km) .article-title h1 { max-width: 26ch; }
+.article-title .appicon { display: block; width: 88px; height: 88px; margin: 0 0 26px; border-radius: 20px; }
+.abstract { max-width: 62ch; margin: 26px 0 0; color: var(--muted); font-size: clamp(18px, 1.6vw, 21px); line-height: 1.7; }
+html:lang(km) .abstract { max-width: var(--measure-km); line-height: 1.95; }
+.content { padding-top: 8px; }
+.text { max-width: var(--measure); }
+html:lang(km) .text { max-width: calc(var(--measure-km) + 6ch); }
+.article-body { margin-top: 40px; font-size: 18px; line-height: 1.75; }
+html:lang(km) .article-body { font-size: 18px; line-height: 1.9; }
+.text h1 { margin: 48px 0 18px; }
+.text > h2 { margin: 44px 0 16px; padding-top: 28px; border-top: 1px solid var(--line); font-size: clamp(24px, 2.4vw, 30px); line-height: 1.25; }
+html:lang(km) .text > h2 { line-height: 1.6; }
+.text > h3 { margin: 30px 0 8px; font-size: 21px; }
+.text > h2:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.install ol { padding-left: 1.6em; }
+.install ol > li { margin: 8px 0; padding-left: 4px; }
+.text.sections { max-width: none; margin-top: 8px; }
+.text.sections > p { max-width: var(--measure); }
+html:lang(km) .text.sections > p { max-width: var(--measure-km); }
+
+/* The overview's first screen (overview_hero): the icon, the name, the tagline, the lead, the platforms and Install,
+   and the typing example; the app's screenshot on a krama panel beside them when [media] names no section. */
+.overview .hero { padding: clamp(44px, 6vw, 72px) 0 clamp(44px, 6vw, 72px); }
+.hero .appicon { display: block; width: 78px; height: 78px; margin-bottom: 28px; border-radius: 18px; }
+.hero .htext h1 { font-size: clamp(44px, 4.8vw, 60px); }
+html:lang(km) .hero .htext h1 { font-size: clamp(36px, 4.2vw, 48px); }
+.hero .ptag { margin: 18px 0 0; color: var(--accent); font-size: clamp(22px, 2vw, 27px); line-height: 1.4; font-weight: 610; }
 html:lang(km) .hero .ptag { line-height: 1.7; }
-.hero .appicon { display: block; width: 80px; height: 80px; border-radius: 18px; margin-bottom: 28px; }
-.hero .intro { margin: 24px 0 0; max-width: 60ch; font-size: 1.07rem; }
-.hero .platforms { margin: 16px 0 0; color: var(--muted); font-size: .95rem; }
+.hero .intro { margin: 24px 0 0; max-width: 62ch; color: var(--muted); font-size: 19px; line-height: 1.7; }
+html:lang(km) .hero .intro { font-size: 18px; line-height: 1.95; }
+.hero .platforms { margin: 16px 0 0; }
+.hero .example { margin: 32px 0 0; max-width: 28rem; }
 @media (min-width: 56rem) {
   .hero .has-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 64px; align-items: center; }
   /* A first screen with the example card but without the screenshot (product.toml [media] section = "…": it is in
-     that section instead): the sections' columns and their rule, the example card on the left, the lead on the right */
+     that section instead): the sections' columns, the example card on the left, the lead on the right */
   .hero .wrap:not(.has-media) .htext:has(> .example) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
     column-gap: 64px; grid-auto-flow: row dense; }
   .hero .wrap:not(.has-media) .htext:has(> .example) > * { grid-column: 1 / -1; }
@@ -141,55 +325,21 @@ html:lang(km) .hero .ptag { line-height: 1.7; }
   .hero .wrap:not(.has-media) .htext:has(> .example) .intro { margin-top: 32px; }
 }
 
-/* The example, drawn like the keyboard's candidate card (#40 design B): what you type, then the Khmer on a card with
-   the indigo line under it. */
-.example { margin: 28px 0 0; padding: 16px; max-width: 28rem; background: var(--soft); border: 1px solid var(--line);
-  border-radius: 16px; }
-.example dl { margin: 0; }
-.example dt { color: var(--muted); font-size: .8rem; }
-.example dd { margin: 0; }
-.example .from { font: 1.05rem/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; margin-bottom: 10px; }
-.example .to { margin-top: 4px; padding: 6px 14px 4px; background: var(--card); border: 1px solid var(--line);
-  border-radius: 10px; box-shadow: inset 0 -3px 0 var(--accent); font-size: 1.6rem; line-height: 1.7; }
+/* The app's screenshot on a krama panel (product.toml [media]). The animated version is offered only without
+   prefers-reduced-motion (build.py writes it as a <picture> <source>). */
+.media, .smedia { margin: 0; display: flex; justify-content: center; align-items: center; }
+.media { padding: clamp(28px, 5vw, 48px) 24px; }
+.smedia { padding: 28px 24px; }
+.media picture, .smedia picture { display: block; width: 100%; max-width: 300px; }
+.media img, .smedia img { display: block; width: 100%; height: auto; border-radius: 18px; background: #f2f2f7;
+  box-shadow: 0 0 0 1px rgba(4, 16, 38, .25); }
+@media (max-width: 55.99rem) { .media { margin-top: 40px; } }
 
-/* The app's screenshot on a krama panel (product.toml [media]; the chat and the keyboard, 480 x 772). The animated
-   version, when there is one, is offered only without prefers-reduced-motion (build.py writes it as a <picture>
-   <source>), so it never moves for visitors who asked for less motion. The corners: 10% of the width, round. */
-.media { margin: 0; padding: clamp(28px, 5vw, 48px) 24px; border-radius: 24px; display: flex; justify-content: center;
-  align-items: center; }
-.media picture { display: block; width: 100%; max-width: 340px; }
-.media img, .pshot img { display: block; width: 100%; height: auto; border-radius: 10% / 6.2%; background: #f2f2f7;
-  box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 28px 48px -20px rgba(4, 16, 38, .7); }
-@media (max-width: 55.99rem) { .media { margin-top: 40px; } .media picture { max-width: 300px; } }
-
-/* A section's figures, under its heading: the left column on a wide screen, above the items on a phone (build.py
-   group_sections). One rule for every section that has one (#102): a screenshot (product.toml [media] section =
-   "keyboard", [media.read]) on a smaller krama panel, or the examples of its items (.examples, below).
-   A screenshot's shape is the <img>'s width and height (height: auto), so a recording of another shape needs no change
-   here; the corners are a fixed radius for the same reason. */
+/* The overview's sections and About's: a heading, and short items (### in the Markdown) next to it on a wide screen;
+   a section's figures sit under its heading (the left column; above the items on a phone, build.py group_sections). */
 .shead > figure { margin: 24px 0 8px; max-width: 26rem; }
 .shead > figure + figure { margin-top: 16px; }
-.smedia { padding: 24px; border-radius: 20px; display: flex; justify-content: center; }
-.smedia picture { display: block; width: 100%; max-width: 340px; }
-.smedia img { display: block; width: 100%; height: auto; border-radius: 14px; background: #f2f2f7;
-  box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 20px 36px -18px rgba(4, 16, 38, .6); }
-
-/* A link drawn as a button: the Install page's downloads ([text](url){.button}), the overview's and the home tile's
-   Install. The indigo and white of the rest of the site, no other colour. */
-.button a, a.button { display: inline-block; padding: 10px 22px; border-radius: 10px; background: var(--accent);
-  color: var(--on-accent); font-weight: 600; text-decoration: none; line-height: 1.4; }
-.button a:hover, a.button:hover { text-decoration: underline; text-decoration-thickness: 1px; }
-p.button { margin: 18px 0 20px; }
-.hero .cta { margin: 24px 0 0; }
-.product .cta { position: relative; z-index: 1; margin-top: 24px; }    /* above the link that covers the tile */
-
-/* Sections (the overview, About): a heading, and a grid of short items (### in the Markdown) next to it on a wide
-   screen. Sections without items stay plain text; on the overview the last few sit side by side. */
-.sec { border-top: 1px solid var(--line); padding: clamp(36px, 5vw, 64px) 0 clamp(16px, 3vw, 40px); }
-.sec > h2, .shead > h2 { margin-top: 0; }
-.sec > p, .shead > p { max-width: var(--measure); }
-.shead > p { color: var(--muted); }
-.items { display: grid; gap: 28px 40px; margin-top: 24px; }
+.items { display: grid; gap: 30px 32px; margin-top: 24px; }
 @media (min-width: 40rem) {
   .items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .items > .item:first-child:nth-last-child(odd) { grid-column: 1 / -1; }      /* an odd number: the first is wide */
@@ -198,41 +348,41 @@ p.button { margin: 18px 0 20px; }
 }
 @media (min-width: 56rem) {
   .sec.has-items { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 0 64px; }
-  .sec.has-items .items { margin-top: 6px; align-content: start; }   /* packed under the heading's line, never
-     stretched to the height of the figures beside them */
+  .sec.has-items .items { margin-top: 6px; align-content: start; }   /* packed under the heading's line */
   .shead { position: sticky; top: 24px; align-self: start; }
   .shead:has(> figure) { position: static; }    /* a figure scrolls with the page: never stuck with its bottom cut off */
 }
-.item { border-top: 1px solid var(--line); padding-top: 18px; }
-.item h3 { margin: 0 0 8px; }
+.item { padding-top: 20px; border-top: 1px solid var(--ink); }
+.item::before { content: ""; display: block; width: 30px; height: 5px; margin: 0 0 18px; background: var(--accent); }
+.item h3 { margin: 0 0 10px; font-size: 21px; }
 .item p { margin: 0 0 10px; color: var(--muted); }
 /* the one item the overview marks {#private}: no data leaves the device, the keyboard needs no Full Access */
-.item:has(> h3#private) { border: 0; padding: 22px 24px 14px; border-radius: 18px; background: var(--ink); }
-.item:has(> h3#private) h3, .item:has(> h3#private) p { color: #ffffff; }
-.item:has(> h3#private) a { color: #ffffff; }
+.item:has(> h3#private) { border: 0; padding: 24px 24px 14px; background: var(--deep); }
+.item:has(> h3#private)::before { background: #ffffff; }
+.item:has(> h3#private) h3, .item:has(> h3#private) p, .item:has(> h3#private) a { color: #ffffff; }
 
 /* Examples: `romanized` → Khmer, one per row, the three columns aligned (build.py: a list of such lines). As a section's
-   figure (.examples: the overview's items) each takes two lines in its narrow column, the romanized, then → and the
-   Khmer, so every example card reads the same at every width. */
-.pairs { list-style: none; margin: 16px 0 12px; padding: 4px 20px; display: grid;
+   figure (.examples) each takes two lines, the romanized, then → and the Khmer. */
+.pairs { list-style: none; margin: 16px 0 12px; padding: 0; display: grid;
   grid-template-columns: minmax(0, max-content) auto minmax(0, 1fr); column-gap: 16px;
-  background: var(--soft); border: 1px solid var(--line); border-radius: 16px; }
+  border-top: 4px solid var(--accent); border-bottom: 1px solid var(--line); }
 .pairs li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; column-gap: 16px; align-items: baseline;
   margin: 0; padding: 12px 0; }
 .pairs li + li { border-top: 1px solid var(--line); }
-.pairs code { background: none; padding: 0; font-size: .9rem; color: var(--fg); }
+.pairs code { background: none; padding: 0; font-size: 14px; color: var(--ink); }
 .pairs .arrow { color: var(--accent); }
-.pairs .out { font-size: 1.3rem; line-height: 1.6; }
+.pairs .out { font-size: 22px; line-height: 1.6; }
 .pairs.long, .pairs.long li { grid-template-columns: auto minmax(0, 1fr); }
 .pairs.long li { display: grid; row-gap: 2px; }
 .pairs.long code { grid-column: 1 / -1; }
+.examples { margin: 0; }
 .examples .pairs { margin: 0; }
 .examples .pairs, .examples .pairs li { grid-template-columns: auto minmax(0, 1fr); }
 .examples .pairs li { row-gap: 2px; }
 .examples .pairs code { grid-column: 1 / -1; }
-/* Each example figure is in two places (build.py), one shown at a time: in the section's head on a wide screen (the
-   left column), and right after its own item's text below that, where its sentence's colon points at it (#102 §20). */
-.item > .examples { margin: 6px 0 8px; max-width: 26rem; }
+/* Each example figure is in two places (build.py), one shown at a time: in the section's head on a wide screen, and
+   right after its own item's text below that (#102 §20). */
+.item > .examples { margin: 8px 0 8px; max-width: 26rem; }
 @media (max-width: 55.99rem) {
   .shead > .examples { display: none; }
   .item:has(> .examples) { grid-column: 1 / -1; }
@@ -240,7 +390,6 @@ p.button { margin: 18px 0 20px; }
 @media (min-width: 56rem) { .item > .examples { display: none; } }
 @media (max-width: 39.99rem) {
   .pairs, .pairs li { grid-template-columns: auto minmax(0, 1fr); }
-  .pairs { padding: 4px 16px; }
   .pairs code { grid-column: 1 / -1; }
 }
 
@@ -250,144 +399,147 @@ p.button { margin: 18px 0 20px; }
   div.sections > * { grid-column: 1 / -1; }
   div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) { grid-column: auto; padding-right: 40px; }
   div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video):last-child { padding-right: 0; }
-  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) > h2 { font-size: 1.15rem; letter-spacing: -.005em; margin-bottom: 10px; }
+  div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) > h2 { font-size: 23px; letter-spacing: -.01em; margin-bottom: 12px; }
   div.sections > .sec:not(.has-items):not(.pillars-sec):not(.pr-video) ul { padding-left: 1.1em; }
 }
 
-/* Four pillars right below the hero (overview ## ... {#why}): a responsive 2x2 grid of --soft cards (#122). */
-.pillars-sec { padding-bottom: 24px; }
-.pillars-sec > h2, .pillars-sec .other-lang > h2 { margin-top: 0; margin-bottom: 24px; }
+/* Four pillars right below the first screen (overview ## … {#why}, #122): ruled features, two wide then two. */
+.pillars-sec > h2, .pillars-sec .other-lang > h2 { margin: 0 0 28px; }
 .pillars-sec .other-lang { margin-bottom: 0; }
-.pillars { display: grid; gap: 20px; grid-template-columns: 1fr; }
-@media (min-width: 40rem) {
-  .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-}
-.pillar { background: var(--soft); border: 1px solid var(--line); border-top: 3px solid var(--accent);
-  border-radius: 16px; padding: 22px 24px 20px; }
-.pillar h3 { margin: 0 0 8px; font-size: 1.12rem; line-height: 1.35; color: var(--fg); }
-.pillar p { margin: 0; color: var(--muted); font-size: .98rem; }
+.pillars { display: grid; gap: 30px 24px; grid-template-columns: 1fr; }
+@media (min-width: 40rem) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pillar { padding-top: 22px; border-top: 1px solid var(--ink); }
+.pillar::before { content: ""; display: block; width: 30px; height: 5px; margin-bottom: 20px; background: var(--accent); }
+.pillar h3 { margin: 0 0 12px; font-size: 21px; }
+.pillar p { margin: 0; color: var(--muted); }
 .pillar p + p { margin-top: 10px; }
-.pillar code { background: var(--card); border: 1px solid var(--line); }
 
-/* Self-hosted PR video section (product.toml [video]; omitted when not configured). Zero external trackers (#122). */
-.pr-video { padding-bottom: 24px; }
-.pr-video > h2 { margin: 0 0 12px; }
+/* Self-hosted PR video (product.toml [video]; omitted when not configured). Zero external trackers (#122). */
+.pr-video > h2 { margin: 0 0 14px; }
 .pr-video-cap { color: var(--muted); max-width: var(--measure); margin: 0 0 24px; }
-.pr-video-frame { margin: 0; padding: clamp(16px, 3vw, 32px) 20px; border-radius: 24px; display: flex;
-  justify-content: center; align-items: center; background: var(--soft); border: 1px solid var(--line); }
-.pr-video video { display: block; width: 100%; max-width: 52rem; height: auto; max-height: 75vh;
-  border-radius: 14px; background: #0b111c;
-  box-shadow: 0 0 0 1px rgba(4, 16, 38, .25), 0 24px 44px -20px rgba(4, 16, 38, .65); }
+.pr-video-frame { margin: 0; padding: clamp(16px, 3vw, 32px) 20px; display: flex; justify-content: center;
+  align-items: center; background: var(--soft); border-top: 4px solid var(--accent); }
+.pr-video video { display: block; width: 100%; max-width: 52rem; height: auto; max-height: 75vh; border-radius: 3px;
+  background: #0b111c; }
 .pr-video.portrait video { max-width: 340px; }
 
-/* The home page: the site's name and what it is, then the products as tiles. A product with a screenshot is a large
-   tile with its screenshot on a krama panel; more products would follow as smaller tiles. */
-.home .hero { padding: clamp(40px, 6vw, 88px) 0 clamp(28px, 4vw, 48px); }
-.home .hero h1 { font-size: clamp(3rem, 1.6rem + 6vw, 5.75rem); }
-.home .sec { padding-bottom: clamp(32px, 4vw, 56px); }
-.home .hero + .wrap > .sec:first-child { border-top: 0; padding-top: 8px; }
-.products { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 24px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
-.product { position: relative; display: grid; margin: 0; border: 1px solid var(--line); border-radius: 24px;
-  overflow: hidden; background: var(--bg); }
-.product.has-media { grid-column: 1 / -1; }
-.product .ptext { padding: clamp(24px, 4vw, 56px); align-self: center; }
-.product .picon { display: block; border-radius: 15px; }
-.product h3 { margin: 24px 0 0; font-size: clamp(1.75rem, 1.35rem + 1.5vw, 2.5rem); line-height: 1.15; letter-spacing: -.025em; }
-.product h3 a { color: var(--fg); text-decoration: none; }
-.product h3 a::after { content: ""; position: absolute; inset: 0; }   /* the whole tile opens the product */
-.product h3 a:focus-visible { outline: none; }
-.product:has(a:focus-visible) { outline: 3px solid var(--accent); outline-offset: 3px; }
-.product:hover { border-color: var(--accent); }
-.product:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
-.product p { margin: 0; }
-.product .tagline { margin-top: 8px; font-size: clamp(1.15rem, 1rem + .6vw, 1.4rem); font-weight: 600; color: var(--accent); }
-.product .summary { margin-top: 16px; color: var(--muted); max-width: 46ch; }
-.product .platforms { margin-top: 16px; font-size: .95rem; color: var(--muted); }
-.product:not(.has-media) h3 { font-size: 1.6rem; }
-.product:not(.has-media) .tagline { font-size: 1.15rem; }
-.pshot { display: flex; justify-content: center; align-items: center; padding: 32px 24px; }
-.pshot picture { display: block; width: min(240px, 100%); flex: none; }
-@media (min-width: 48rem) {
-  .product.has-media { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-  .pshot { padding: 40px 32px; }
-  .pshot picture { width: min(280px, 100%); }
-}
-.home .about p { max-width: var(--measure); }
-
-/* The blog list */
-.posts { list-style: none; padding: 0; margin: 8px 0 0; border-top: 1px solid var(--line); max-width: var(--measure); }
-.posts .post { padding: 20px 0; border-bottom: 1px solid var(--line); }
-.posts .post h2 { margin: 0 0 4px; font-size: 1.25rem; line-height: 1.4; letter-spacing: -.01em; }
-.posts .post p { margin: 0; }
-.post .meta, .posts .meta { color: var(--muted); font-size: .9rem; }
-.blog h1 { margin-top: 48px; }
-.blog .feed { margin-top: 20px; font-size: .9rem; }
-
-/* A block still in another language (::: en … ::: in a Khmer page, until it is translated): marked with the
-   language's name, set in that language (lang) */
+/* A block still in another language (::: en … ::: in a Khmer page, until it is translated) */
 .other-lang { margin: 0 0 16px; padding: 2px 0 2px 16px; border-left: 3px solid var(--line); }
-.other-lang::before { content: attr(data-label); display: block; color: var(--muted); font-size: .8rem; font-weight: 600; }
+.other-lang::before { content: attr(data-label); display: block; color: var(--muted); font-size: 13px; font-weight: 600; }
 .other-lang > :first-child { margin-top: 4px; }
 .other-lang > :last-child { margin-bottom: 4px; }
 
-/* Text pages (privacy, support, About, the note on the icon, a post, Install): one column of readable width */
-.text { max-width: var(--measure); }
-.text.sections { max-width: none; }
-.text.sections > h1, .text.sections > p { max-width: var(--measure); }
-.text h1 { margin-top: 48px; }
-.text > h2 { padding-top: 24px; border-top: 1px solid var(--line); font-size: clamp(1.4rem, 1.25rem + .6vw, 1.65rem); }
-.text h1 + p { margin-top: 0; }
-.text > h1 + h2 { margin-top: 32px; }
-.text.sections > h1 + p { font-size: 1.15rem; }
-.note .appicon { display: block; margin: 48px 0 0; border-radius: 22px; }
-.install ol { padding-left: 1.6em; }
-.install ol > li { margin: 8px 0; padding-left: 4px; }
-.install > h3 { margin-top: 32px; }
-.note .appicon + h1 { margin-top: 20px; }
-
 /* Tables: scroll inside their box; with 3+ columns, one card per row on a phone */
 .table { overflow-x: auto; margin: 16px 0 20px; }
-table { border-collapse: collapse; width: 100%; font-size: .95rem; }
-th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-th { font-weight: 600; border-bottom: 2px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 16px; }
+th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+th { font-weight: 620; border-bottom: 1px solid var(--ink); }
 @media (max-width: 40rem) {
   .stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .stack tr { display: block; border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; margin-bottom: 12px; }
+  .stack tr { display: block; border-top: 1px solid var(--ink); padding: 6px 0; margin-bottom: 12px; }
   .stack td { display: block; border: 0; padding: 6px 0; }
-  .stack td::before { content: attr(data-label); display: block; font-size: .8rem; font-weight: 600; color: var(--muted); }
+  .stack td::before { content: attr(data-label); display: block; font-size: 13px; font-weight: 600; color: var(--muted); }
 }
 
-footer.site { border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .9rem; }
-footer.site .wrap { padding-top: 28px; padding-bottom: 36px; display: flex; flex-wrap: wrap; justify-content: space-between;
-  gap: 8px 32px; }
-footer.site p { margin: 0; }
-footer.site a { color: var(--muted); }
-footer.site a:hover { color: var(--fg); }
+/* The donation card (#115, About "Support our work"): the bank's KHQR card as it is, under the section's heading. */
+.donate { margin: 0; }
+.donate img { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--line); }
 
-ul.plain { list-style: none; padding: 0; }
-body[class="404"] h1 { margin-top: 64px; }
-
-/* The donation card (#115, About "Support our work"): the bank's KHQR card as it is, under the section's heading (the
-   left column on a wide screen, above the items on a phone, like an overview section's image). No panel behind it:
-   the card is its own; its corners are the card's. */
-.donate img { display: block; width: 100%; max-width: 300px; height: auto; border-radius: 16px;
-  box-shadow: 0 0 0 1px var(--line); }
-
-/* About (article.text.sections), wide screen: every section on the same two columns as the overview's sections, the
-   heading left, its text right */
+/* About (the article body with sections), wide screen: every section on two columns, the heading left, its text right */
 @media (min-width: 56rem) {
   article.sections > .sec:not(.has-items) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
     column-gap: 64px; align-items: baseline; }
   article.sections > .sec:not(.has-items) > h2 { grid-column: 1; }
   article.sections > .sec:not(.has-items) > :not(h2) { grid-column: 2; max-width: var(--measure); }
   article.sections > .sec > .items:has(> .item) { grid-template-columns: minmax(0, 1fr); max-width: var(--measure); gap: 20px; }
-  /* Support: the heading and the card left (the overview's rule: figure left, text right), all its text right */
+  /* Support: the heading and the card left (figure left, text right), all its text right */
   article.sections > .sec.has-items:has(> .shead > .donate) { grid-template-rows: auto auto auto auto 1fr; }
   article.sections > .sec:has(> .shead > .donate) > .shead { display: contents; }
   article.sections > .sec:has(> .shead > .donate) > .shead > h2 { grid-column: 1; grid-row: 1; }
   article.sections > .sec:has(> .shead > .donate) > .shead > .donate { grid-column: 1; grid-row: 2 / -1; margin: 16px 0 0; }
-  article.sections > .sec:has(> .shead > .donate) > .shead > p { grid-column: 2; color: var(--fg); max-width: var(--measure); }
+  article.sections > .sec:has(> .shead > .donate) > .shead > p { grid-column: 2; color: var(--ink); max-width: var(--measure); }
   article.sections > .sec:has(> .shead > .donate) > .shead > h2 + p { margin-top: 10px; grid-row: 1 / span 2; }
   article.sections > .sec:has(> .shead > .donate) > .items { grid-column: 2; margin-top: 10px; }
+}
+article.sections > .sec:first-child { border-top: 0; padding-top: 0; }
+
+/* 404 */
+.not-found { margin: 8px 0 0; font-size: 19px; }
+/* 404 heading: one line per language, the Khmer with Khmer leading (its marks need the room; #126) */
+.page-head h1 .nf-line { display: block; }
+.page-head h1 .nf-line:lang(km) { margin-top: .35em; font-size: .82em; line-height: 1.6; }
+.not-found li { margin: 8px 0; }
+
+/* The footer: the note left; the contact, the sections and the organizations right. */
+footer.site { border-top: 1px solid var(--line); background: var(--surface); }
+footer.site .wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px 56px; padding: 38px 0 44px; }
+footer.site p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
+footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 22px; justify-content: flex-end; }
+footer.site a { color: var(--muted); }
+footer.site a:hover { color: var(--ink); }
+html:lang(km) footer.site p { font-size: 14px; line-height: 1.8; }
+
+/* Narrower screens */
+@media (max-width: 1050px) {
+  header.site .wrap { flex-wrap: wrap; gap: 0 20px; padding-top: 12px; }
+  header.site .langs { margin-left: auto; }
+  header.site .menu { order: 3; flex-basis: 100%; gap: 22px; margin: 4px 0 0; overflow-x: auto; }
+  .hero-copy { grid-column: 1 / 7; }
+  .lab-atlas { grid-column: 7 / 13; }
+  .home-products .example { grid-column: 7 / 13; }
+  .article-title { grid-column: 3 / 13; }
+  .article-meta { grid-column: 1 / 3; }
+}
+@media (min-width: 1051px) {
+  /* the article body under the title's column */
+  .article-body { margin-left: calc((100% + 24px) / 12 * 3); }
+  .article-body.sections { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  header.site .brand { font-size: 17px; }
+  .brand-mark { width: 22px; height: 29px; }
+  header.site .langs { padding-left: 13px; }
+  header.site .menu { gap: 14px; }
+  header.site .menu a[href^="/about/"] { display: none; }
+  .hero.lab .wrap, .home-story, .page-head .wrap, .article-head .wrap, .sec-head, .home-products .product,
+  .posts .post, .catalog .ptext { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy, .lab-atlas, .home-products .ptext, .home-products .example, .sec-head h2, .sec-head p, .story-mark,
+  .story-copy, .page-head h1, .page-head .lead, .article-meta, .article-title, .posts .meta, .posts .post-body,
+  .catalog .ptext > p, .catalog .ptext > .cta { grid-column: 1 / -1; }
+  .hero.lab { padding: 44px 0 52px; }
+  .hero-copy { margin-bottom: 30px; }
+  .hero.lab h1 { font-size: 44px; }
+  html:lang(km) .hero.lab h1 { font-size: 36px; }
+  /* the atlas on a phone: Products across, Models and Research side by side, Datasets across ("Hugging Face" on one
+     line in every tile) */
+  .lab-atlas { min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: minmax(118px, auto); }
+  .atlas-products, .atlas-models, .atlas-research, .atlas-datasets { grid-column: auto; grid-row: auto; }
+  .atlas-products, .atlas-datasets { grid-column: 1 / -1; }
+  .atlas-module { padding: 18px; gap: 14px; }
+  .atlas-module h2, .atlas-module h2[lang="en"] { font-size: 18px; }
+  html:lang(km) .atlas-module h2 { font-size: 18px; }
+  .atlas-module p, .atlas-module ul { font-size: 14px; }
+  .sec-head { margin-bottom: 28px; }
+  .home-products .example { margin-top: 8px; }
+  .product h3, .product h2 { font-size: 27px; }
+  .row { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 12px; min-height: 82px; }
+  .row p { display: none; }
+  .row h3 { font-size: 20px; }
+  .posts .meta { margin: 0; }
+  .story-mark { min-height: 96px; margin-bottom: 4px; }
+  .story-copy p { font-size: 17px; }
+  html:lang(km) .story-copy p { font-size: 18px; }
+  .catalog .ptitle { display: flex; grid-column: 1 / -1; }
+  .catalog .ptitle h2 { min-height: 0; }
+  .catalog .ptext > .cta { grid-row: auto; justify-self: start; margin-top: 18px; }
+  .article-meta { margin: 0 0 14px; }
+  .article-title .appicon { width: 72px; height: 72px; }
+  .abstract { font-size: 18px; }
+  .article-body { margin-top: 28px; font-size: 17px; }
+  footer.site .wrap { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  footer.site .links { justify-content: flex-start; }
+}
+@media (max-width: 400px) {
+  /* a Khmer tagline is one phrase that never breaks (.nowrap): small enough for a 320 px screen */
+  html:lang(km) .product .tagline, html:lang(km) .hero .ptag { font-size: 18px; }
 }
