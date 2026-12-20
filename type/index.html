@@ -1,42 +1,160 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cMWKfzK4cW+VtkzMqD3zu2NKnXWB0hfCd8NxD3rx4VU='; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><title>Samdei Labs (preview)</title>
-<style>
-:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1f;--mut:#6b6b70;--line:#d9d6cf;--acc:#8a3b2e}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#a1a1a6;--line:#3a3a3c;--acc:#e08a76}}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);
-font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;box-sizing:border-box}
-form{width:100%;max-width:320px}h1{font-size:1.15rem;margin:0 0 .25rem}p{margin:0 0 1rem;color:var(--mut)}
-input{width:100%;box-sizing:border-box;font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;
-background:transparent;color:inherit}button{margin-top:.6rem;width:100%;font:inherit;padding:.6rem;border:0;border-radius:8px;
-background:var(--acc);color:#fff;cursor:pointer}#m{min-height:1.5em;margin-top:.5rem;color:var(--acc)}
-</style></head><body>
-<div id="d" data-iv="BICRKLWblV3PSfED" data-ct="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"></div>
-<form id="f" hidden><h1>Samdei Labs</h1><p>This is a private preview. Enter the PIN you were given.</p>
-<label for="p" style="position:absolute;left:-9999px">PIN</label>
-<input id="p" type="password" autocomplete="current-password" autofocus required>
-<button type="submit">View</button><div id="m" role="alert"></div></form>
-<noscript><p>This preview needs JavaScript.</p></noscript>
-<script>(function(){
-var S="rTS/yPXOnaSBnjifIzwEsg==",N=600000,d=document.getElementById("d");
-function u(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-function show(k,keep){var iv=u(d.dataset.iv),ct=u(d.dataset.ct);
- return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},k,ct).then(function(p){
-  return (keep?save(k):Promise.resolve()).then(ready).then(function(){
-  var h=new TextDecoder().decode(p);document.open();document.write(h);document.close();});});}
-function ready(){return document.readyState==="complete"?Promise.resolve():new Promise(function(r){addEventListener("load",function(){setTimeout(r,0)},{once:true})})}
-function imp(raw){return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"])}
-function save(k){return crypto.subtle.exportKey("raw",k).then(function(r){
- try{sessionStorage.setItem("samdei-pin-key",btoa(String.fromCharCode.apply(null,new Uint8Array(r))))}catch(e){}})}
-var saved=null;try{saved=sessionStorage.getItem("samdei-pin-key")}catch(e){}
-if(saved){imp(u(saved)).then(show).catch(function(){try{sessionStorage.removeItem("samdei-pin-key")}catch(e){}
- document.getElementById("f").hidden=false});}else{document.getElementById("f").hidden=false}
-document.getElementById("f").addEventListener("submit",function(ev){ev.preventDefault();
- var m=document.getElementById("m");m.textContent="";
- crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("p").value),"PBKDF2",false,["deriveKey"])
- .then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:u(S),iterations:N},b,
-  {name:"AES-GCM",length:256},true,["decrypt"])})
- .then(function(k){return show(k,true)})
- .catch(function(){m.textContent="That PIN is not right."});});
-})();</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Samdei Type · Samdei Labs</title>
+<meta name="description" content="Samdei Type helps you write Khmer — in romanized Khmer, with Khmer keys, or in English with Khmer suggestions — and shows romanized messages in Khmer script. On your device: a keyboard for iPhone and Mac, and Read in Khmer on iPhone.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Samdei Labs">
+<meta property="og:title" content="Samdei Type · Samdei Labs">
+<meta property="og:description" content="Samdei Type helps you write Khmer — in romanized Khmer, with Khmer keys, or in English with Khmer suggestions — and shows romanized messages in Khmer script. On your device: a keyboard for iPhone and Mac, and Read in Khmer on iPhone.">
+<meta property="og:url" content="https://samdei-labs.github.io/type/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="km_KH">
+<meta property="og:image" content="https://samdei-labs.github.io/assets/og/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Samdei Type. Type your way, get your Khmer. Samdei Labs. Language tools for Khmer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Samdei Type · Samdei Labs">
+<meta name="twitter:description" content="Samdei Type helps you write Khmer — in romanized Khmer, with Khmer keys, or in English with Khmer suggestions — and shows romanized messages in Khmer script. On your device: a keyboard for iPhone and Mac, and Read in Khmer on iPhone.">
+<meta name="twitter:image" content="https://samdei-labs.github.io/assets/og/preview.png">
+<meta name="twitter:image:alt" content="Samdei Type. Type your way, get your Khmer. Samdei Labs. Language tools for Khmer.">
+<link rel="canonical" href="https://samdei-labs.github.io/type/">
+<link rel="alternate" hreflang="en" href="https://samdei-labs.github.io/type/">
+<link rel="alternate" hreflang="km" href="https://samdei-labs.github.io/type/km/">
+<link rel="alternate" hreflang="x-default" href="https://samdei-labs.github.io/type/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="overview">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Samdei Labs</a>
+<nav class="menu" aria-label="Menu"><a href="/#products" aria-current="true">Products</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
+<nav class="langs" aria-label="Language"><a href="/type/km/" hreflang="km" lang="km">ខ្មែរ</a></nav>
+</div></header>
+<main id="main">
+<div class="phead big"><div class="wrap"><nav class="tabs" aria-label="Samdei Type"><a href="/type/" aria-current="page">Overview</a><a href="/type/install/">Install</a><a href="/type/support/">Support</a><a href="/type/privacy/">Privacy</a></nav></div></div>
+<section class="hero"><div class="wrap"><div class="htext"><img class="appicon" src="/type/icon.svg" alt="" width="80" height="80"><h1>Samdei Type</h1><p class="ptag"><span class="nowrap">Type your way,</span> <span class="nowrap">get your Khmer.</span></p><div class="hbody"><p class="intro">Writing Khmer on a phone or computer can be slow. With Samdei Type, type romanized Khmer and get Khmer script, use Khmer keys, or switch to English, all in one tap. A friend wrote in romanized Khmer? Samdei Type shows it in Khmer script. Everything stays on your device.</p><p class="platforms">iPhone · Mac</p><p class="cta"><a class="button" href="/type/install/">Install</a></p></div><div class="example"><dl><dt>You type</dt><dd class="from" lang="km-Latn">knhom mok dol haey</dd><dt>Samdei Type writes</dt><dd class="to"><span lang="km">ខ្ញុំមកដល់ហើយ</span></dd></dl></div></div></div></section>
+<div class="wrap content">
+<div class="sections"><section class="sec pillars-sec">
+<h2 id="why">Why Samdei Type</h2>
+<div class="pillars">
+<div class="pillar">
+<h3 id="one-word-or-a-whole-sentence">One word, or a whole sentence</h3>
+<p>No spelling table to learn. Type the way you chat, with or without spaces, and get the whole sentence in Khmer script.</p>
+</div>
+<div class="pillar">
+<h3 id="write-and-read-in-one-app">Write and read in one app</h3>
+<p>A friend wrote in romanized Khmer? Read in Khmer shows it in Khmer script: from the keyboard, the share sheet, Shortcuts or the app.</p>
+</div>
+<div class="pillar">
+<h3 id="khmer-that-is-correct-down-to-the-bytes">Khmer that is correct down to the bytes</h3>
+<p>Every word follows the standard Unicode order for Khmer (UTN #61), so text that looks the same is the same when you search, copy or share it.</p>
+</div>
+<div class="pillar">
+<h3 id="khmer-english-or-both-offline">Khmer, English, or both. Offline.</h3>
+<p>Switch in one tap between romanized Khmer, Khmer keys and English <strong>[a→<span lang="km">ក</span> | <span lang="km">ក</span> | ABC]</strong>. Type an English word such as <code>hospital</code> and its Khmer appears as a suggestion. Everything runs on your device, without Full Access.</p>
+</div>
+</div>
+</section>
+<section class="sec pr-video">
+<h2 id="demo-video">See Samdei Type in action</h2>
+<figure class="pr-video-frame"><video controls preload="none" playsinline poster="/type/media/promo-en-poster.webp" src="/type/media/promo-en.mp4" width="1280" height="720" aria-label="Samdei Type demo video: romanized Khmer, Khmer keys, English-to-Khmer word suggestions, Read in Khmer, and Share from any app — all on your device."></video></figure>
+</section>
+<section class="sec has-items">
+<div class="shead"><h2 id="keyboard">Keyboard</h2>
+<figure class="smedia krama"><picture><source srcset="/type/media/keyboard.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)"><img src="/type/media/keyboard-poster.webp" alt="The Samdei Type keyboard on iPhone, replying to a friend who asks មកដល់ហើយឬនៅ?: typing knhom mok dol haey shows ខ្ញុំមកដល់ហើយ in the bar above the keys, and ខ្ញុំមកដល់ហើយ is sent." width="480" height="788"></picture></figure></div>
+<div class="items">
+<div class="item"><h3 id="type-romanized-khmer-in-any-app">Type romanized Khmer in any app.</h3>
+<p>Up to three full spellings appear in the bar when they fit: tap one, or the <strong><span lang="km">ខ្មែរ</span></strong> key, to put it in. Tap <strong>▾</strong> for more spellings.</p></div>
+<div class="item"><h3 id="prefer-khmer-letters-or-english">Prefer Khmer letters or English?</h3>
+<p>The <strong>[a→<span lang="km">ក</span> | <span lang="km">ក</span> | ABC]</strong> switch moves in one tap between romanized Khmer, Khmer keys and direct English (hide <strong>ABC</strong> anytime in settings).</p></div>
+<div class="item"><h3 id="it-learns-the-spellings-you-pick">It learns the spellings you pick.</h3>
+<p>On iPhone, touch and hold a word to register your own.</p></div>
+<div class="item"><h3 id="typed-without-spaces">Typed without spaces?</h3>
+<p><code>knhommokdolhaey</code> still becomes <span lang="km">ខ្ញុំមកដល់ហើយ</span>.</p></div>
+<div class="item"><h3 id="changed-your-mind">Changed your mind?</h3>
+<p><strong>⌫</strong> or <strong>↩</strong> brings back what you typed. Names and English words, such as OK or Smith, can stay as you typed them — and for common English words (such as <code>hospital</code>), optional offline Khmer word suggestions appear too (toggle on or off in My words on iPhone, or the Mac input menu).</p></div>
+</div>
+</section>
+<section class="sec has-items">
+<div class="shead"><h2 id="read">Read in Khmer</h2>
+<p>Not used to romanized Khmer? A romanized message is easy to read in Khmer script, from wherever is handiest on your iPhone:</p>
+<figure class="smedia krama"><picture><source srcset="/type/media/read.webp" type="image/webp" media="(prefers-reduced-motion: no-preference)"><img src="/type/media/read-poster.webp" alt="The Read tab of the Samdei Type app on iPhone: pasting knhom yut bontic shows ខ្ញុំយឺតបន្តិច, and pasting the longer orkun del jouy knhom thngai nis, ber mean pel jub knea tiet shows អរគុណដែលជួយខ្ញុំថ្ងៃនេះ បើមានពេលជួបគ្នាទៀត." width="480" height="542"></picture></figure></div>
+<div class="items">
+<div class="item"><h3 id="in-the-keyboard">In the keyboard</h3>
+<p>Paste the message into a text field and press <strong><span lang="km">ខ្មែរ</span></strong>.</p></div>
+<div class="item"><h3 id="share-sheet">Share sheet</h3>
+<p>Select the text, then Share → <strong>Read in Khmer</strong>.</p></div>
+<div class="item"><h3 id="shortcuts">Shortcuts</h3>
+<p>Read in Khmer, Notify in Khmer (the Khmer appears as a notification, so the app you are reading stays in view) and Read Clipboard in Khmer.</p></div>
+<div class="item"><h3 id="the-app">The app</h3>
+<p>Paste or type, and tap a word to see its other spellings.</p></div>
+</div>
+</section>
+<section class="sec has-items">
+<div class="shead"><h2 id="made-for-everyday-khmer">Made for everyday Khmer</h2>
+<figure class="examples" aria-labelledby="spellings-vary-and-that-is-fine"><ul class="pairs">
+<li><code lang="km-Latn">knhom mok dol haey</code> <span class="arrow">→</span> <span class="out"><span lang="km">ខ្ញុំមកដល់ហើយ</span></span></li>
+<li><code lang="km-Latn">knhom mok dol hz</code> <span class="arrow">→</span> <span class="out"><span lang="km">ខ្ញុំមកដល់ហើយ</span></span></li>
+<li><code lang="km-Latn">khnhom mok dol huey</code> <span class="arrow">→</span> <span class="out"><span lang="km">ខ្ញុំមកដល់ហើយ</span></span></li>
+</ul></figure>
+<figure class="examples" aria-labelledby="long-sentences-with-or-without-spaces"><ul class="pairs long">
+<li><code lang="km-Latn">orkun del jouy knhom thngai nis, ber mean pel jub knea tiet</code> <span class="arrow">→</span> <span class="out"><span lang="km">អរគុណដែលជួយខ្ញុំថ្ងៃនេះ</span> <span lang="km">បើមានពេលជួបគ្នាទៀត</span></span></li>
+<li><code lang="km-Latn">orkundeljouyknhomthngainisbermeanpeljubkneatiet</code> <span class="arrow">→</span> <span class="out"><span lang="km">អរគុណដែលជួយខ្ញុំថ្ងៃនេះបើមានពេលជួបគ្នាទៀត</span></span></li>
+</ul></figure></div>
+<div class="items">
+<div class="item"><h3 id="spellings-vary-and-that-is-fine">Spellings vary, and that is fine.</h3>
+<p>Samdei Type is made for the many ways people spell the same words, short forms of common words included:</p>
+<figure class="examples"><ul class="pairs">
+<li><code lang="km-Latn">knhom mok dol haey</code> <span class="arrow">→</span> <span class="out"><span lang="km">ខ្ញុំមកដល់ហើយ</span></span></li>
+<li><code lang="km-Latn">knhom mok dol hz</code> <span class="arrow">→</span> <span class="out"><span lang="km">ខ្ញុំមកដល់ហើយ</span></span></li>
+<li><code lang="km-Latn">khnhom mok dol huey</code> <span class="arrow">→</span> <span class="out"><span lang="km">ខ្ញុំមកដល់ហើយ</span></span></li>
+</ul></figure></div>
+<div class="item"><h3 id="long-sentences-with-or-without-spaces">Long sentences, with or without spaces.</h3>
+<p>It reads the whole sentence, not one word at a time. Without spaces, up to about this length:</p>
+<figure class="examples"><ul class="pairs long">
+<li><code lang="km-Latn">orkun del jouy knhom thngai nis, ber mean pel jub knea tiet</code> <span class="arrow">→</span> <span class="out"><span lang="km">អរគុណដែលជួយខ្ញុំថ្ងៃនេះ</span> <span lang="km">បើមានពេលជួបគ្នាទៀត</span></span></li>
+<li><code lang="km-Latn">orkundeljouyknhomthngainisbermeanpeljubkneatiet</code> <span class="arrow">→</span> <span class="out"><span lang="km">អរគុណដែលជួយខ្ញុំថ្ងៃនេះបើមានពេលជួបគ្នាទៀត</span></span></li>
+</ul></figure></div>
+<div class="item"><h3 id="best-at-everyday-messages">Best at everyday messages.</h3>
+<p>Meeting up, meals, a quick thank-you: everyday messages are where it is strongest, and ordinary text works too.</p></div>
+<div class="item"><h3 id="private">Nothing leaves your device.</h3>
+<p>It works offline. No account, no ads, no analytics: Samdei Type collects no data. The iPhone keyboard works without Full Access. See the <a href="/type/privacy/">privacy policy</a>.</p></div>
+<div class="item"><h3 id="clean-khmer-text">Clean Khmer text.</h3>
+<p>The Khmer it writes is standard Unicode in one fixed order (UTN #61), so text that looks the same is the same, for search and sorting too.</p></div>
+<div class="item"><h3 id="open-research">Open research.</h3>
+<p>The models are on <a href="https://huggingface.co/collections/samdei/samdei-type-romanized-khmer-khmer-script">Hugging Face</a>, the Python package is on <a href="https://pypi.org/project/samdei-type/">PyPI</a>, and the <a href="https://github.com/Samdei-Labs/samdei-type/blob/main/paper/samdei-type.pdf">technical report</a> is public.</p></div>
+</div>
+</section>
+<section class="sec">
+<h2 id="requirements">Requirements</h2>
+<ul>
+<li>iPhone: iOS 17 or later</li>
+<li>Mac: macOS 14 or later, Apple silicon</li>
+</ul>
+</section>
+<section class="sec">
+<h2 id="about-the-icon">About the icon</h2>
+<p>The icon is drawn on a krama, the checked cloth found in many Cambodian homes. Towels are everywhere now, yet people still reach for the krama every day: it is the cloth that feels like home. Samdei Type is made in the same spirit: type the quick way, and keep Khmer script in your everyday messages. <a href="/type/krama/">Why a krama</a></p>
+</section>
+<section class="sec">
+<h2 id="contact">Contact</h2>
+<p>Email <a href="mailto:samdei.labs@gmail.com">samdei.labs@gmail.com</a>, or report a problem on <a href="https://github.com/Samdei-Labs/samdei-type/issues">GitHub Issues</a>.</p>
+<p>If Samdei Type helps you, you can <a href="/about/#support">support our work</a>.</p>
+</section></div>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<p>This site uses no cookies, analytics or third-party scripts, and loads nothing from other sites.</p>
+<p><a href="mailto:samdei.labs@gmail.com">samdei.labs@gmail.com</a> · <a href="https://huggingface.co/samdei">Hugging Face</a> · <a href="https://github.com/Samdei-Labs">GitHub</a></p>
+</div></footer>
+</body>
+</html>

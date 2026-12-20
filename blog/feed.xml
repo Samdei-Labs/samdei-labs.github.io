@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+<title>Blog · Samdei Labs</title>
+<id>https://samdei-labs.github.io/blog/</id>
+<link rel="self" href="https://samdei-labs.github.io/blog/feed.xml"/>
+<link rel="alternate" href="https://samdei-labs.github.io/blog/"/>
+<updated>2026-11-18T00:00:00Z</updated>
+<author><name>Samdei Labs</name></author>
+<entry><title>Samdei Type: open models that turn romanized Khmer into Khmer script</title><id>tag:samdei-labs.github.io,2026:blog/samdei-type-models/en</id><link href="https://huggingface.co/blog/mengsay/samdei-type"/><published>2026-11-18T00:00:00Z</published><updated>2026-11-18T00:00:00Z</updated><summary>Why romanized Khmer is hard to convert, how we trained two small open models for it, and what we released with them: the training data, a test set of everyday messages and a technical report.</summary></entry>
+</feed>

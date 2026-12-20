@@ -1,42 +1,49 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cMWKfzK4cW+VtkzMqD3zu2NKnXWB0hfCd8NxD3rx4VU='; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><title>Samdei Labs (preview)</title>
-<style>
-:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1f;--mut:#6b6b70;--line:#d9d6cf;--acc:#8a3b2e}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#a1a1a6;--line:#3a3a3c;--acc:#e08a76}}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);
-font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;box-sizing:border-box}
-form{width:100%;max-width:320px}h1{font-size:1.15rem;margin:0 0 .25rem}p{margin:0 0 1rem;color:var(--mut)}
-input{width:100%;box-sizing:border-box;font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;
-background:transparent;color:inherit}button{margin-top:.6rem;width:100%;font:inherit;padding:.6rem;border:0;border-radius:8px;
-background:var(--acc);color:#fff;cursor:pointer}#m{min-height:1.5em;margin-top:.5rem;color:var(--acc)}
-</style></head><body>
-<div id="d" data-iv="+Y7tEbk2iXZf18gm" data-ct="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"></div>
-<form id="f" hidden><h1>Samdei Labs</h1><p>This is a private preview. Enter the PIN you were given.</p>
-<label for="p" style="position:absolute;left:-9999px">PIN</label>
-<input id="p" type="password" autocomplete="current-password" autofocus required>
-<button type="submit">View</button><div id="m" role="alert"></div></form>
-<noscript><p>This preview needs JavaScript.</p></noscript>
-<script>(function(){
-var S="rTS/yPXOnaSBnjifIzwEsg==",N=600000,d=document.getElementById("d");
-function u(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-function show(k,keep){var iv=u(d.dataset.iv),ct=u(d.dataset.ct);
- return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},k,ct).then(function(p){
-  return (keep?save(k):Promise.resolve()).then(ready).then(function(){
-  var h=new TextDecoder().decode(p);document.open();document.write(h);document.close();});});}
-function ready(){return document.readyState==="complete"?Promise.resolve():new Promise(function(r){addEventListener("load",function(){setTimeout(r,0)},{once:true})})}
-function imp(raw){return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"])}
-function save(k){return crypto.subtle.exportKey("raw",k).then(function(r){
- try{sessionStorage.setItem("samdei-pin-key",btoa(String.fromCharCode.apply(null,new Uint8Array(r))))}catch(e){}})}
-var saved=null;try{saved=sessionStorage.getItem("samdei-pin-key")}catch(e){}
-if(saved){imp(u(saved)).then(show).catch(function(){try{sessionStorage.removeItem("samdei-pin-key")}catch(e){}
- document.getElementById("f").hidden=false});}else{document.getElementById("f").hidden=false}
-document.getElementById("f").addEventListener("submit",function(ev){ev.preventDefault();
- var m=document.getElementById("m");m.textContent="";
- crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("p").value),"PBKDF2",false,["deriveKey"])
- .then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:u(S),iterations:N},b,
-  {name:"AES-GCM",length:256},true,["decrypt"])})
- .then(function(k){return show(k,true)})
- .catch(function(){m.textContent="That PIN is not right."});});
-})();</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Page not found · Samdei Labs</title>
+<meta name="description" content="Page not found">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Samdei Labs">
+<meta property="og:title" content="Page not found · Samdei Labs">
+<meta property="og:description" content="Page not found">
+<meta property="og:url" content="https://samdei-labs.github.io/404.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://samdei-labs.github.io/assets/og/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Samdei Type. Type your way, get your Khmer. Samdei Labs. Language tools for Khmer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Page not found · Samdei Labs">
+<meta name="twitter:description" content="Page not found">
+<meta name="twitter:image" content="https://samdei-labs.github.io/assets/og/preview.png">
+<meta name="twitter:image:alt" content="Samdei Type. Type your way, get your Khmer. Samdei Labs. Language tools for Khmer.">
+<link rel="canonical" href="https://samdei-labs.github.io/404.html">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="404">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Samdei Labs</a>
+<nav class="menu" aria-label="Menu"><a href="/#products">Products</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
+<nav class="langs" aria-label="Language"></nav>
+</div></header>
+<main id="main">
+<div class="wrap content">
+<h1><span lang="en">Page not found</span> / <span lang="km"><span lang="km">រកមិនឃើញទំព័រនេះទេ</span></span></h1>
+<ul class="plain"><li lang="en"><a href="/">Go to the home page</a></li><li lang="km"><a href="/km/"><span lang="km">ត្រឡប់ទៅទំព័រដើម</span></a></li></ul>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<p>This site uses no cookies, analytics or third-party scripts, and loads nothing from other sites.</p>
+<p><a href="mailto:samdei.labs@gmail.com">samdei.labs@gmail.com</a> · <a href="https://huggingface.co/samdei">Hugging Face</a> · <a href="https://github.com/Samdei-Labs">GitHub</a></p>
+</div></footer>
+</body>
+</html>

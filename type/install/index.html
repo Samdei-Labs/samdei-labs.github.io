@@ -1,42 +1,95 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cMWKfzK4cW+VtkzMqD3zu2NKnXWB0hfCd8NxD3rx4VU='; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><title>Samdei Labs (preview)</title>
-<style>
-:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1f;--mut:#6b6b70;--line:#d9d6cf;--acc:#8a3b2e}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#a1a1a6;--line:#3a3a3c;--acc:#e08a76}}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);
-font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;box-sizing:border-box}
-form{width:100%;max-width:320px}h1{font-size:1.15rem;margin:0 0 .25rem}p{margin:0 0 1rem;color:var(--mut)}
-input{width:100%;box-sizing:border-box;font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;
-background:transparent;color:inherit}button{margin-top:.6rem;width:100%;font:inherit;padding:.6rem;border:0;border-radius:8px;
-background:var(--acc);color:#fff;cursor:pointer}#m{min-height:1.5em;margin-top:.5rem;color:var(--acc)}
-</style></head><body>
-<div id="d" data-iv="FK13wqULuq4XQrFH" data-ct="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"></div>
-<form id="f" hidden><h1>Samdei Labs</h1><p>This is a private preview. Enter the PIN you were given.</p>
-<label for="p" style="position:absolute;left:-9999px">PIN</label>
-<input id="p" type="password" autocomplete="current-password" autofocus required>
-<button type="submit">View</button><div id="m" role="alert"></div></form>
-<noscript><p>This preview needs JavaScript.</p></noscript>
-<script>(function(){
-var S="rTS/yPXOnaSBnjifIzwEsg==",N=600000,d=document.getElementById("d");
-function u(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-function show(k,keep){var iv=u(d.dataset.iv),ct=u(d.dataset.ct);
- return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},k,ct).then(function(p){
-  return (keep?save(k):Promise.resolve()).then(ready).then(function(){
-  var h=new TextDecoder().decode(p);document.open();document.write(h);document.close();});});}
-function ready(){return document.readyState==="complete"?Promise.resolve():new Promise(function(r){addEventListener("load",function(){setTimeout(r,0)},{once:true})})}
-function imp(raw){return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"])}
-function save(k){return crypto.subtle.exportKey("raw",k).then(function(r){
- try{sessionStorage.setItem("samdei-pin-key",btoa(String.fromCharCode.apply(null,new Uint8Array(r))))}catch(e){}})}
-var saved=null;try{saved=sessionStorage.getItem("samdei-pin-key")}catch(e){}
-if(saved){imp(u(saved)).then(show).catch(function(){try{sessionStorage.removeItem("samdei-pin-key")}catch(e){}
- document.getElementById("f").hidden=false});}else{document.getElementById("f").hidden=false}
-document.getElementById("f").addEventListener("submit",function(ev){ev.preventDefault();
- var m=document.getElementById("m");m.textContent="";
- crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("p").value),"PBKDF2",false,["deriveKey"])
- .then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:u(S),iterations:N},b,
-  {name:"AES-GCM",length:256},true,["decrypt"])})
- .then(function(k){return show(k,true)})
- .catch(function(){m.textContent="That PIN is not right."});});
-})();</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>Install Samdei Type · Samdei Labs</title>
+<meta name="description" content="How to get Samdei Type on iPhone and Mac and turn it on, step by step.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Samdei Labs">
+<meta property="og:title" content="Install Samdei Type · Samdei Labs">
+<meta property="og:description" content="How to get Samdei Type on iPhone and Mac and turn it on, step by step.">
+<meta property="og:url" content="https://samdei-labs.github.io/type/install/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="km_KH">
+<meta property="og:image" content="https://samdei-labs.github.io/assets/og/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Samdei Type. Type your way, get your Khmer. Samdei Labs. Language tools for Khmer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Install Samdei Type · Samdei Labs">
+<meta name="twitter:description" content="How to get Samdei Type on iPhone and Mac and turn it on, step by step.">
+<meta name="twitter:image" content="https://samdei-labs.github.io/assets/og/preview.png">
+<meta name="twitter:image:alt" content="Samdei Type. Type your way, get your Khmer. Samdei Labs. Language tools for Khmer.">
+<link rel="canonical" href="https://samdei-labs.github.io/type/install/">
+<link rel="alternate" hreflang="en" href="https://samdei-labs.github.io/type/install/">
+<link rel="alternate" hreflang="km" href="https://samdei-labs.github.io/type/km/install/">
+<link rel="alternate" hreflang="x-default" href="https://samdei-labs.github.io/type/install/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="install">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Samdei Labs</a>
+<nav class="menu" aria-label="Menu"><a href="/#products" aria-current="true">Products</a><a href="/blog/">Blog</a><a href="/about/">About</a></nav>
+<nav class="langs" aria-label="Language"><a href="/type/km/install/" hreflang="km" lang="km">ខ្មែរ</a></nav>
+</div></header>
+<main id="main">
+<div class="phead"><div class="wrap"><div class="pid"><img src="/type/icon.svg" alt="" width="28" height="28"><a class="pname" href="/type/">Samdei Type</a></div><nav class="tabs" aria-label="Samdei Type"><a href="/type/">Overview</a><a href="/type/install/" aria-current="page">Install</a><a href="/type/support/">Support</a><a href="/type/privacy/">Privacy</a></nav></div></div>
+<div class="wrap content">
+<article class="text install"><h1>Install Samdei Type</h1>
+<h2 id="iphone">iPhone</h2>
+<p>iOS 17 or later.</p>
+<h3 id="get-the-app">Get the app</h3>
+<p>For now, Samdei Type for iPhone is a beta on TestFlight. No invitation code is needed: join with the link.</p>
+<ol>
+<li>Install Apple's <strong>TestFlight</strong> app from the App Store.</li>
+<li>On your iPhone, tap the button below. Do not use <strong>Redeem</strong> in TestFlight: that is only for invitation codes.</li>
+<li>In TestFlight, tap <strong>Accept</strong>, then <strong>Install</strong>.</li>
+</ol>
+<p class="button"><a href="https://testflight.apple.com/join/mRNyNXmZ">Join the beta on TestFlight</a></p>
+<h3 id="add-keyboard">Add the keyboard</h3>
+<ol>
+<li>Open <strong>Settings → General → Keyboard → Keyboards → Add New Keyboard…</strong></li>
+<li>Under Third-Party Keyboards, choose <strong>Samdei Type</strong>.</li>
+<li>In any app, touch and hold the globe key 🌐 and choose Samdei Type.</li>
+</ol>
+<p>The app's Keyboard tab also has an Open Settings button to turn on the keyboard, and a box where you can try it.</p>
+<p>Samdei Type works fully without Full Access, so it does not ask for it. <a href="/type/support/#full-access">Why the keyboard does not ask for Full Access</a></p>
+<h3 id="read">Read, Share and Shortcuts</h3>
+<ul>
+<li><strong>Share sheet.</strong> Select text in any app, then Share → <strong>Read in Khmer</strong>.</li>
+<li><strong>Shortcuts app.</strong> Read in Khmer, Notify in Khmer (the Khmer appears as a notification, so the app you are reading stays in view) and Read Clipboard in Khmer.</li>
+</ul>
+<p><a href="/type/support/#read">Samdei Type Support</a></p>
+<h2 id="mac">Mac</h2>
+<p>The Mac input method needs a Mac with Apple silicon (M1 or later) and macOS 14 Sonoma or later.</p>
+<p class="button"><a href="https://github.com/Samdei-Labs/samdei-labs.github.io/releases/latest/download/SamdeiType.pkg">Download for Mac (.pkg)</a></p>
+<ol>
+<li><strong>Install:</strong> open the Samdei Type installer package (.pkg) and follow the steps. It installs Samdei Type for you only, in <code>~/Library/Input Methods</code>; no administrator password is needed.</li>
+<li><strong>Log out and log in again.</strong> macOS shows a newly installed input method only after that.</li>
+<li><strong>Add it:</strong> System Settings → Keyboard → Text Input → Input Sources → Edit… → <strong>+</strong> → Khmer → <strong>Samdei Type</strong> → Add.</li>
+<li><strong>Switch to it</strong> from the input menu in the menu bar, or with Control-Space.</li>
+</ol>
+<p><strong>Update:</strong> download the new installer package (.pkg) and open it; it installs over the old version. Then log out and log in again: the new version starts only after that.</p>
+<p><strong>Three ways to type.</strong> Samdei Type has a romanized mode (a→<span lang="km">ក</span>: type romanized Khmer, get Khmer script), a Khmer-script mode (<span lang="km">ក</span>: the keys of the macOS Khmer layout), and a direct English mode (ABC: Latin text typed as is, with no conversion). On a Japanese (JIS) keyboard, 英数 turns on romanized mode and かな turns on Khmer-script mode. On every keyboard, Caps Lock cycles through the modes; in the input menu, under "Switch key", you can choose ⌃⇧K or None instead, or uncheck "Include English mode (ABC)" to switch only between a→<span lang="km">ក</span> and <span lang="km">ក</span>.</p>
+<h3 id="uninstall-on-mac">Uninstall on Mac</h3>
+<ol>
+<li>Switch to another input source, then remove Samdei Type in System Settings → Keyboard → Text Input → Input Sources → Edit… (select it, then <strong>−</strong>).</li>
+<li>In Finder, choose Go → Go to Folder…, enter <code>~/Library/Input Methods</code>, and move <strong>SamdeiTypeIME.app</strong> to the Trash.</li>
+<li>Log out and log in again.</li>
+<li>Optional: to remove its settings and learned spellings too, delete its preferences file in <code>~/Library/Preferences</code> (the file whose name starts with <code>org.samdei.</code> and contains <code>inputmethod</code>). If you added model packs yourself, also delete the folder <code>~/Library/Application Support/Samdei Type</code>.</li>
+</ol></article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<p>This site uses no cookies, analytics or third-party scripts, and loads nothing from other sites.</p>
+<p><a href="mailto:samdei.labs@gmail.com">samdei.labs@gmail.com</a> · <a href="https://huggingface.co/samdei">Hugging Face</a> · <a href="https://github.com/Samdei-Labs">GitHub</a></p>
+</div></footer>
+</body>
+</html>

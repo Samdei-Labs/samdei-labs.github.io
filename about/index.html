@@ -1,42 +1,88 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-cMWKfzK4cW+VtkzMqD3zu2NKnXWB0hfCd8NxD3rx4VU='; style-src 'self' 'unsafe-inline'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="robots" content="noindex, nofollow"><link rel="icon" href="/assets/favicon.svg" type="image/svg+xml"><title>Samdei Labs (preview)</title>
-<style>
-:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1f;--mut:#6b6b70;--line:#d9d6cf;--acc:#8a3b2e}
-@media (prefers-color-scheme:dark){:root{--bg:#141414;--fg:#ececec;--mut:#a1a1a6;--line:#3a3a3c;--acc:#e08a76}}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);
-font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:16px;box-sizing:border-box}
-form{width:100%;max-width:320px}h1{font-size:1.15rem;margin:0 0 .25rem}p{margin:0 0 1rem;color:var(--mut)}
-input{width:100%;box-sizing:border-box;font:inherit;padding:.6rem .7rem;border:1px solid var(--line);border-radius:8px;
-background:transparent;color:inherit}button{margin-top:.6rem;width:100%;font:inherit;padding:.6rem;border:0;border-radius:8px;
-background:var(--acc);color:#fff;cursor:pointer}#m{min-height:1.5em;margin-top:.5rem;color:var(--acc)}
-</style></head><body>
-<div id="d" data-iv="aFYJB+3WXIiizRmD" data-ct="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"></div>
-<form id="f" hidden><h1>Samdei Labs</h1><p>This is a private preview. Enter the PIN you were given.</p>
-<label for="p" style="position:absolute;left:-9999px">PIN</label>
-<input id="p" type="password" autocomplete="current-password" autofocus required>
-<button type="submit">View</button><div id="m" role="alert"></div></form>
-<noscript><p>This preview needs JavaScript.</p></noscript>
-<script>(function(){
-var S="rTS/yPXOnaSBnjifIzwEsg==",N=600000,d=document.getElementById("d");
-function u(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-function show(k,keep){var iv=u(d.dataset.iv),ct=u(d.dataset.ct);
- return crypto.subtle.decrypt({name:"AES-GCM",iv:iv},k,ct).then(function(p){
-  return (keep?save(k):Promise.resolve()).then(ready).then(function(){
-  var h=new TextDecoder().decode(p);document.open();document.write(h);document.close();});});}
-function ready(){return document.readyState==="complete"?Promise.resolve():new Promise(function(r){addEventListener("load",function(){setTimeout(r,0)},{once:true})})}
-function imp(raw){return crypto.subtle.importKey("raw",raw,"AES-GCM",true,["decrypt"])}
-function save(k){return crypto.subtle.exportKey("raw",k).then(function(r){
- try{sessionStorage.setItem("samdei-pin-key",btoa(String.fromCharCode.apply(null,new Uint8Array(r))))}catch(e){}})}
-var saved=null;try{saved=sessionStorage.getItem("samdei-pin-key")}catch(e){}
-if(saved){imp(u(saved)).then(show).catch(function(){try{sessionStorage.removeItem("samdei-pin-key")}catch(e){}
- document.getElementById("f").hidden=false});}else{document.getElementById("f").hidden=false}
-document.getElementById("f").addEventListener("submit",function(ev){ev.preventDefault();
- var m=document.getElementById("m");m.textContent="";
- crypto.subtle.importKey("raw",new TextEncoder().encode(document.getElementById("p").value),"PBKDF2",false,["deriveKey"])
- .then(function(b){return crypto.subtle.deriveKey({name:"PBKDF2",hash:"SHA-256",salt:u(S),iterations:N},b,
-  {name:"AES-GCM",length:256},true,["decrypt"])})
- .then(function(k){return show(k,true)})
- .catch(function(){m.textContent="That PIN is not right."});});
-})();</script></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<title>About Samdei Labs · Samdei Labs</title>
+<meta name="description" content="Samdei Labs makes language tools for Khmer: our aim, what we care about, and how to reach us.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Samdei Labs">
+<meta property="og:title" content="About Samdei Labs · Samdei Labs">
+<meta property="og:description" content="Samdei Labs makes language tools for Khmer: our aim, what we care about, and how to reach us.">
+<meta property="og:url" content="https://samdei-labs.github.io/about/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="km_KH">
+<meta property="og:image" content="https://samdei-labs.github.io/assets/og/preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Samdei Type. Type your way, get your Khmer. Samdei Labs. Language tools for Khmer.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About Samdei Labs · Samdei Labs">
+<meta name="twitter:description" content="Samdei Labs makes language tools for Khmer: our aim, what we care about, and how to reach us.">
+<meta name="twitter:image" content="https://samdei-labs.github.io/assets/og/preview.png">
+<meta name="twitter:image:alt" content="Samdei Type. Type your way, get your Khmer. Samdei Labs. Language tools for Khmer.">
+<link rel="canonical" href="https://samdei-labs.github.io/about/">
+<link rel="alternate" hreflang="en" href="https://samdei-labs.github.io/about/">
+<link rel="alternate" hreflang="km" href="https://samdei-labs.github.io/about/km/">
+<link rel="alternate" hreflang="x-default" href="https://samdei-labs.github.io/about/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="about">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="/">Samdei Labs</a>
+<nav class="menu" aria-label="Menu"><a href="/#products">Products</a><a href="/blog/">Blog</a><a href="/about/" aria-current="page">About</a></nav>
+<nav class="langs" aria-label="Language"><a href="/about/km/" hreflang="km" lang="km">ខ្មែរ</a></nav>
+</div></header>
+<main id="main">
+<div class="wrap content">
+<article class="text sections"><h1>About Samdei Labs</h1>
+<p>Samdei Labs makes language tools for Khmer. Our aim: Khmer speakers should be able to use Khmer easily on every digital device and in every digital space, to write it, read it and share it.</p>
+<p>We begin with writing and reading. <a href="/type/">Samdei Type</a> helps you write Khmer, with Khmer keys or in romanized Khmer that becomes Khmer script, and shows romanized messages in Khmer script: on iPhone, and on Mac.</p>
+<section class="sec has-items">
+<div class="shead"><h2 id="what-we-care-about">What we care about</h2></div>
+<div class="items">
+<div class="item"><h3 id="it-works-on-your-device">It works on your device.</h3>
+<p>Samdei Type runs on your iPhone or Mac and works offline. No account, no ads, no analytics: it collects no data.</p></div>
+<div class="item"><h3 id="khmer-that-is-correct-down-to-the-bytes">Khmer that is correct down to the bytes.</h3>
+<p>The Khmer we write follows the Unicode encoding structure for Khmer (UTN #61): one fixed order for every word, so text that looks the same is the same, for search and sorting too.</p></div>
+<div class="item"><h3 id="open-research">Open research.</h3>
+<p>Our models, their training data and a technical report are public, on <a href="https://huggingface.co/samdei">Hugging Face</a> and <a href="https://github.com/Samdei-Labs">GitHub</a>.</p></div>
+</div>
+</section>
+<section class="sec">
+<h2 id="our-name">Our name</h2>
+<p>Samdei (<span lang="km">សំដី</span>) means "what you say" in Khmer.</p>
+</section>
+<section class="sec has-items">
+<div class="shead"><h2 id="support">Support our work</h2>
+<p>If Samdei Type helps you and you would like to support our work, you can send any amount with KHQR, from any banking app that supports it. Your support helps keep our models open and free to use, and covers running costs. Thank you.</p>
+<p>On your phone, save the image and scan it in your banking app, or open the <a href="https://acledabank.com.kh/acleda?payment_data=NSL2ACif&amp;key=khqr">KHQR link</a> directly (ACLEDA).</p>
+<figure class="donate"><img src="/donate/khqr.png" alt="KHQR code to support Samdei Labs. Account name: LOEM MENGSAY." width="300" height="405"></figure></div>
+<div class="items">
+<div class="item"><h3 id="check-the-name-before-you-send">Check the name before you send.</h3>
+<p>Your banking app shows the account name <strong>LOEM MENGSAY</strong>. If it shows another name, do not send. We take donations only through this page, never through messages or other sites.</p></div>
+</div>
+</section>
+<section class="sec">
+<h2 id="contact">Contact</h2>
+<ul>
+<li>Email: <a href="mailto:samdei.labs@gmail.com">samdei.labs@gmail.com</a></li>
+<li>Bug reports and ideas: <a href="https://github.com/Samdei-Labs/samdei-type/issues">GitHub Issues</a></li>
+<li>Hugging Face: <a href="https://huggingface.co/samdei">huggingface.co/samdei</a></li>
+<li>GitHub: <a href="https://github.com/Samdei-Labs">github.com/Samdei-Labs</a></li>
+</ul>
+</section></article>
+</div>
+</main>
+<footer class="site"><div class="wrap">
+<p>This site uses no cookies, analytics or third-party scripts, and loads nothing from other sites.</p>
+<p><a href="mailto:samdei.labs@gmail.com">samdei.labs@gmail.com</a> · <a href="https://huggingface.co/samdei">Hugging Face</a> · <a href="https://github.com/Samdei-Labs">GitHub</a></p>
+</div></footer>
+</body>
+</html>
