@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <title>Samdei Translit · Samdei Labs</title>
@@ -32,6 +32,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/translit/demo-embed.css">
 </head>
 <body class="overview t1">
 <a class="skip" href="#main">Skip to content</a>
@@ -42,9 +43,14 @@
 </div></header>
 <main id="main">
 <div class="phead big"><div class="wrap"><nav class="tabs" aria-label="Samdei Translit"><a href="/translit/" aria-current="page">Overview</a></nav></div></div>
-<section class="hero"><div class="wrap"><div class="htext"><img class="appicon" src="/translit/icon.svg" alt="" width="80" height="80"><h1>Samdei Translit</h1><p class="ptag"><span class="nowrap">One word,</span> <span class="nowrap">several Khmer spellings.</span></p><div class="hbody"><p class="intro">Type Khmer in Latin letters and get ranked suggestions in Khmer script. The model comes with the Python library and runs locally.</p><p class="platforms">Python · For developers</p><p class="cta"><a class="button" href="https://github.com/Samdei-Labs/samdei-translit">Read the Python guide</a></p></div><div class="example"><dl><dt>Romanized Khmer</dt><dd class="from" lang="km-Latn">bat</dd><dt>Ranked suggestions</dt><dd class="to"><span lang="km">បាត់</span> · <span lang="km">បាទ</span> · <span lang="km">បាត</span></dd></dl></div></div></div></section>
+<section class="hero"><div class="wrap"><div class="htext"><img class="appicon" src="/translit/icon.svg" alt="" width="80" height="80"><h1>Samdei Translit</h1><p class="ptag"><span class="nowrap">One word,</span> <span class="nowrap">several Khmer spellings.</span></p><div class="hbody"><p class="intro">Type Khmer in Latin letters and get ranked suggestions in Khmer script. The model comes with the Python library and runs locally.</p><p class="platforms">Python · JavaScript / TypeScript · For developers</p><p class="cta"><a class="button" href="https://github.com/Samdei-Labs/samdei-translit">Read the Python guide</a></p></div><div class="example"><dl><dt>Romanized Khmer</dt><dd class="from" lang="km-Latn">bat</dd><dt>Ranked suggestions</dt><dd class="to"><span lang="km">បាត់</span> · <span lang="km">បាទ</span> · <span lang="km">បាត</span></dd></dl></div></div></div></section>
 <div class="wrap content">
-<div class="sections"><section class="sec">
+<div class="sections"><section class="sec" id="browser-demo">
+<h2>Try in your browser</h2>
+<p>Type romanized Khmer to try the browser library. Suggestions are generated on your device.</p>
+<iframe class="translit-demo-frame" src="/translit/demo/" title="Try in your browser" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<p><a href="/translit/demo/">Open the demo in its own page</a> · <a href="https://github.com/Samdei-Labs/samdei-translit-js">JavaScript / TypeScript source</a> · <a href="https://huggingface.co/samdei/samdei-type-mini/tree/26b97d4d30f8490926726cf1b70e821245a2655e">Samdei Type Mini v4.0</a></p>
+</section><section class="sec">
 <h2 id="start">Get started</h2>
 <p>Install from <a href="https://pypi.org/project/samdei-translit/">PyPI</a> in a Python 3.10+ virtual environment.</p>
 <pre><code>pip install -U samdei-translit</code></pre>

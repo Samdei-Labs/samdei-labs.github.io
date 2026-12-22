@@ -1,0 +1,2 @@
+.translit-demo-frame { display: block; width: 100%; height: 34rem; border: 1px solid #d3dfed; border-radius: .6rem; background: #f7f8fa; }
+@media (max-width: 600px) { .translit-demo-frame { height: 38rem; } }

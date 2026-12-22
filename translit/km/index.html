@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="color-scheme" content="light">
 <meta name="referrer" content="no-referrer">
 <title>Samdei Translit · Samdei Labs</title>
@@ -32,6 +32,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/theme.css">
+<link rel="stylesheet" href="/translit/demo-embed.css">
 </head>
 <body class="overview t1">
 <a class="skip" href="#main">រំលងទៅខ្លឹមសារ</a>
@@ -42,9 +43,14 @@
 </div></header>
 <main id="main">
 <div class="phead big"><div class="wrap"><nav class="tabs" aria-label="Samdei Translit"><a href="/translit/km/" aria-current="page">ទិដ្ឋភាពទូទៅ</a></nav></div></div>
-<section class="hero"><div class="wrap"><div class="htext"><img class="appicon" src="/translit/icon.svg" alt="" width="80" height="80"><h1>Samdei Translit</h1><p class="ptag"><span class="nowrap"><span lang="km">ពាក្យមួយ</span></span> <span class="nowrap"><span lang="km">ជម្រើសច្រើន</span></span></p><div class="hbody"><p class="intro"><span lang="km">បញ្ចូលស៊ីងខ្មែរ</span> <span lang="km">ដើម្បីទទួលបានជម្រើសជាអក្សរខ្មែរតាមលំដាប់។</span> <span lang="km">បណ្ណាល័យ</span> Python <span lang="km">នេះមានភ្ជាប់មកជាមួយនូវម៉ូដែលដែលដំណើរការលើកុំព្យូទ័ររបស់អ្នក។</span></p><p class="platforms">Python · <span lang="km">សម្រាប់អ្នកអភិវឌ្ឍកម្មវិធី</span></p><p class="cta"><a class="button" href="https://github.com/Samdei-Labs/samdei-translit"><span lang="km">អានការណែនាំអំពីការប្រើប្រាស់</span> Python (EN)</a></p></div><div class="example"><dl><dt><span lang="km">ស៊ីងខ្មែរ</span></dt><dd class="from" lang="km-Latn">bat</dd><dt><span lang="km">ជម្រើសតាមលំដាប់</span></dt><dd class="to"><span lang="km">បាត់</span> · <span lang="km">បាទ</span> · <span lang="km">បាត</span></dd></dl></div></div></div></section>
+<section class="hero"><div class="wrap"><div class="htext"><img class="appicon" src="/translit/icon.svg" alt="" width="80" height="80"><h1>Samdei Translit</h1><p class="ptag"><span class="nowrap"><span lang="km">ពាក្យមួយ</span></span> <span class="nowrap"><span lang="km">ជម្រើសច្រើន</span></span></p><div class="hbody"><p class="intro"><span lang="km">បញ្ចូលស៊ីងខ្មែរ</span> <span lang="km">ដើម្បីទទួលបានជម្រើសជាអក្សរខ្មែរតាមលំដាប់។</span> <span lang="km">បណ្ណាល័យ</span> Python <span lang="km">នេះមានភ្ជាប់មកជាមួយនូវម៉ូដែលដែលដំណើរការលើកុំព្យូទ័ររបស់អ្នក។</span></p><p class="platforms">Python · JavaScript / TypeScript · <span lang="km">សម្រាប់អ្នកអភិវឌ្ឍកម្មវិធី</span></p><p class="cta"><a class="button" href="https://github.com/Samdei-Labs/samdei-translit"><span lang="km">អានការណែនាំអំពីការប្រើប្រាស់</span> Python (EN)</a></p></div><div class="example"><dl><dt><span lang="km">ស៊ីងខ្មែរ</span></dt><dd class="from" lang="km-Latn">bat</dd><dt><span lang="km">ជម្រើសតាមលំដាប់</span></dt><dd class="to"><span lang="km">បាត់</span> · <span lang="km">បាទ</span> · <span lang="km">បាត</span></dd></dl></div></div></div></section>
 <div class="wrap content">
-<div class="sections"><section class="sec">
+<div class="sections"><section class="sec" id="browser-demo">
+<h2>សាកល្បងក្នុងកម្មវិធីរុករក</h2>
+<p>បញ្ចូលស៊ីងខ្មែរ ដើម្បីទទួលបានជម្រើសជាអក្សរខ្មែរ។ អត្ថបទរបស់អ្នកនៅតែលើឧបករណ៍នេះ។</p>
+<iframe class="translit-demo-frame" src="/translit/demo/?lang=km" title="សាកល្បងក្នុងកម្មវិធីរុករក" loading="lazy" referrerpolicy="no-referrer"></iframe>
+<p><a href="/translit/demo/?lang=km">បើកការសាកល្បង</a> · <a href="https://github.com/Samdei-Labs/samdei-translit-js">កូដប្រភព JavaScript / TypeScript</a> · <a href="https://huggingface.co/samdei/samdei-type-mini/tree/26b97d4d30f8490926726cf1b70e821245a2655e">Samdei Type Mini v4.0</a></p>
+</section><section class="sec">
 <h2 id="start"><span lang="km">ចាប់ផ្តើមប្រើប្រាស់</span></h2>
 <p><span lang="km">ដំឡើងពី</span> <a href="https://pypi.org/project/samdei-translit/">PyPI (EN)</a> <span lang="km">ក្នុងបរិស្ថាននិម្មិត</span> Python 3.10 <span lang="km">ឬថ្មីជាងនេះ។</span></p>
 <pre><code>pip install -U samdei-translit</code></pre>

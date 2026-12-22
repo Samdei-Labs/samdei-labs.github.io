@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="data:,">
+  <title>Samdei Translit Demo</title>
+  <script type="module" crossorigin src="./assets/index-B6ZCuqKU.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dcw_GsKT.css">
+</head>
+<body>
+  <main>
+    <form id="convert">
+      <label for="roman" id="roman-label">Romanized Khmer</label>
+      <textarea id="roman" rows="2" maxlength="160" lang="km-Latn">bat</textarea>
+      <div class="controls">
+        <label for="mode"><span id="mode-label">Mode</span>
+          <select id="mode"><option value="auto">Auto</option><option value="text">Text</option><option value="name">Name</option><option value="place">Place</option></select>
+        </label>
+        <button id="generate" type="submit">Get suggestions</button>
+      </div>
+    </form>
+    <p class="privacy" id="privacy">The browser downloads the local model on first use (about 23 MB). Your text stays on this device.</p>
+    <p id="status" role="status" aria-live="polite">Ready.</p>
+    <ol id="candidates" aria-live="polite"></ol>
+    <p id="disclaimer" class="privacy">Preview. Check names, numbers, and spellings before use.</p>
+    <p class="privacy"><a href="./licenses/samdei-translit/NOTICE">Core notice</a> · <a href="./licenses/samdei-translit-model/NOTICE">Model notice</a> · <a href="./ort/ThirdPartyNotices.txt">Runtime notices</a></p>
+  </main>
+</body>
+</html>

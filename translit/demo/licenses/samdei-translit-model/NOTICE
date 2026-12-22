@@ -1,0 +1,18 @@
+Samdei Translit browser model prototype
+
+The vocabulary, ONNX beam search, piece chunking, and Mini word language
+model scoring code adapt the corresponding Apache-2.0 components from
+Samdei Translit 0.1.5 and Samdei Type 1.0.2.
+
+Samdei Type
+Copyright 2026 The Samdei Type Authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The fixed Mini v4.0 model files are from the upstream commit
+26b97d4d30f8490926726cf1b70e821245a2655e and retain their original
+LICENSE and NOTICE under dist/model/ (public/model/ in the source tree).
+
+The browser implementation uses ONNX Runtime Web and the platform's Khmer
+word segmentation. See THIRD_PARTY_NOTICES.md for the runtime's license
+and additional third-party notices.
