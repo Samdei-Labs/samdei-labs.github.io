@@ -47,8 +47,10 @@
 <div class="sections"><section class="sec">
 <h2 id="start"><span lang="km">ចាប់ផ្តើមប្រើប្រាស់</span></h2>
 <p><span lang="km">ដំឡើងពី</span> <a href="https://pypi.org/project/samdei-translit/">PyPI (EN)</a> <span lang="km">ក្នុងបរិស្ថាននិម្មិត</span> Python 3.10 <span lang="km">ឬថ្មីជាងនេះ។</span></p>
-<pre><code>pip install samdei-translit</code></pre>
-<p><span lang="km">ដើម្បីទទួលបានជម្រើសបីដំបូង</span> <span lang="km">សូមប្រើកូដខាងក្រោម។</span> <span lang="km">ជម្រើសនីមួយៗមានលេខលំដាប់</span> <span lang="km">និងពាក្យជាអក្សរខ្មែរ។</span></p>
+<pre><code>pip install -U samdei-translit</code></pre>
+<p><span lang="km">ចាប់ពីកំណែ</span> 0.1.6 <span lang="km">អ្នកអាចប្រើ</span> CLI <span lang="km">ក្នុង</span> Terminal <span lang="km">ដើម្បីរកជម្រើសសម្រាប់សរសេរឈ្មោះមនុស្សជាអក្សរខ្មែរ។</span> <span lang="km">សូមមើល</span> <a href="https://github.com/Samdei-Labs/samdei-translit/blob/v0.1.6/CLI_GUIDE.md"><span lang="km">ការណែនាំអំពី</span> CLI (EN)</a><span lang="km">។</span></p>
+<pre><code>samdei-translit "Chan Sophea" --mode name</code></pre>
+<p><span lang="km">ក្នុង</span> Python <span lang="km">ដើម្បីទទួលបានជម្រើសបីដំបូង</span> <span lang="km">សូមប្រើកូដខាងក្រោម។</span> <span lang="km">ជម្រើសនីមួយៗមានលេខលំដាប់</span> <span lang="km">និងពាក្យជាអក្សរខ្មែរ។</span></p>
 <pre><code>import samdei_translit as st
 
 st.candidates("bat", max_candidates=3)</code></pre>
