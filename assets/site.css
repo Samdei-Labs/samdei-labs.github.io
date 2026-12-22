@@ -43,16 +43,11 @@
   --accent: #1f4e8c; --deep: #173d70; --on-accent: #ffffff; --line: #cbd5e1; --krama: #1f4e8c;
   --font-latin: "Fraunces"; --font-khmer: "Noto Serif Khmer"; --display-weight: 590; --body-weight: 390;
   --max: 1240px; --gutter: 18px; --measure: 66ch; --measure-km: 52ch;
-  color-scheme: light dark;
+  color-scheme: light;
 }
 .t1 { --font-latin: "Instrument Sans"; --font-khmer: "Noto Sans Khmer"; --display-weight: 640; --body-weight: 400; }
 .t2 { --font-latin: "Fraunces"; --font-khmer: "Noto Serif Khmer"; --display-weight: 590; --body-weight: 390; }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0b111c; --surface: #131e2e; --soft: #17243a; --ink: #edf2f7; --muted: #b4c0d4;
-    --accent: #a8c8f2; --deep: #173d70; --on-accent: #0b111c; --line: #34445c;
-  }
-}
+
 @media (min-width: 700px) { :root { --gutter: 32px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
