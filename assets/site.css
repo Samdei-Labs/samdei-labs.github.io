@@ -272,6 +272,13 @@ html:lang(km) .page-head .lead { font-size: 18px; line-height: 1.9; }
 .catalog .ptitle h2 { align-self: center; min-height: 68px; display: flex; align-items: center; }
 .catalog .ptext > .cta { grid-column: 9 / 13; grid-row: 1; justify-self: end; margin: 0; }
 .catalog .tagline { margin: 18px 0 8px; font-size: 20px; }
+/* The Products page's Experimental section: its own heading, after the main catalog. */
+.catalog:has(+ .experimental) { padding-bottom: 56px; }
+.experimental { padding-bottom: 80px; }
+.experimental > h2 { margin: 0 0 12px; }
+.experimental > .summary { max-width: 58ch; margin: 0 0 8px; color: var(--muted); }
+.experimental .catalog.products { padding-bottom: 0; grid-template-columns: 1fr; }
+.catalog > .product:has(.ptitle a[href^="/type/"]) { grid-column: 1 / -1; }
 .ulplain, ul.plain { list-style: none; padding: 0; }
 
 /* The article shell (#126): krama, About, Install, Support, Privacy, a post of our own. The head (a short meta line
