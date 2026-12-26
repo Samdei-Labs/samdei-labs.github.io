@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="512" height="512" role="img" aria-label="Samdei Check">
+  <defs>
+    <clipPath id="weave"><rect x="1" y="1" width="78" height="78" rx="16"/></clipPath>
+    <linearGradient id="warp" x2="0" y2="1">
+      <stop stop-color="#8cbaff"/><stop offset=".7" stop-color="#b599d0"/><stop offset="1" stop-color="#ed7190"/>
+    </linearGradient>
+    <linearGradient id="weft">
+      <stop stop-color="#8cbaff"/><stop offset=".65" stop-color="#a6a1dc"/><stop offset="1" stop-color="#ed7190"/>
+    </linearGradient>
+    <radialGradient id="dye" cx=".42" cy=".43" r=".74">
+      <stop stop-color="#e82e51"/><stop offset=".73" stop-color="#ee4164"/><stop offset="1" stop-color="#ff7884"/>
+    </radialGradient>
+  </defs>
+  <g clip-path="url(#weave)">
+    <rect width="80" height="80" fill="#235fd9"/>
+    <path fill="#8cbaff" d="M16 0h16v80H16zM48 0h16v80H48zM0 16h80v16H0zM0 48h80v16H0z"/>
+    <path fill="#f8fcff" d="M16 16h16v16H16zM48 16h16v16H48zM16 48h16v16H16z"/>
+    <path fill="url(#warp)" d="M48 32h16v16H48z"/>
+    <path fill="url(#weft)" d="M32 48h16v16H32z"/>
+    <path fill="url(#dye)" d="M48 48h16v16H48z"/>
+  </g>
+</svg>
