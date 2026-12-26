@@ -277,8 +277,7 @@ html:lang(km) .page-head .lead { font-size: 18px; line-height: 1.9; }
 .experimental { padding-bottom: 80px; }
 .experimental > h2 { margin: 0 0 12px; }
 .experimental > .summary { max-width: 58ch; margin: 0 0 8px; color: var(--muted); }
-.experimental .catalog.products { padding-bottom: 0; grid-template-columns: 1fr; }
-.catalog > .product:has(.ptitle a[href^="/type/"]) { grid-column: 1 / -1; }
+.experimental .catalog.products { padding-bottom: 0; }
 .ulplain, ul.plain { list-style: none; padding: 0; }
 
 /* The article shell (#126): krama, About, Install, Support, Privacy, a post of our own. The head (a short meta line

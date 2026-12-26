@@ -55,8 +55,10 @@ body:not(.home) .item,.pillar,.post{border-color:var(--line)}
 .overview .htext:has(.appicon[src*="tone/"]) {max-width:860px}
 .catalog.products{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:42px 0;padding:0;list-style:none}
 .catalog .product,.catalog .product:last-child{background:#f3f8ff;border:1px solid var(--line);border-radius:26px;padding:32px;margin:0;box-shadow:0 16px 40px #1e417410}
-.catalog .product:has(.ptitle a[href^="/type/"]){background:linear-gradient(135deg,#e2f0ff,#cbe6ff)}
-.catalog .product .ptext{display:flex;flex-direction:column;height:100%}
+.catalog .product .ptext{display:flex;flex-direction:column;align-items:stretch;height:100%}
+.catalog .product .cta{align-self:flex-start}
+.catalog .kind{align-self:flex-start;margin:0 0 16px;padding:4px 11px;border:1px solid #b9d0f6;border-radius:999px;background:#fff;color:var(--accent);font-size:13px;font-weight:650;line-height:1.4;letter-spacing:.02em}
+html:lang(km) .catalog .kind{font-size:14px;line-height:1.7}
 .catalog .product .ptitle{display:flex;align-items:center;gap:16px}
 .catalog .ptitle h2{font-size:clamp(21px,2vw,30px);min-height:0}
 .catalog .picon{width:54px;flex:none}
@@ -74,7 +76,7 @@ header.site .wrap{flex-wrap:wrap;gap:4px 10px;padding-top:12px}
 header.site .langs,.english{margin-left:auto}
 header.site .menu{order:3;flex-basis:100%;justify-content:space-between;margin:0;gap:6px;flex-wrap:wrap;overflow:visible}
 .catalog.products{grid-template-columns:1fr}
-.catalog .product{padding:24px}
+.catalog .product,.catalog .product:last-child{padding:24px}
 .phead .wrap{flex-wrap:wrap;overflow:visible}
 .phead .tabs{flex-wrap:wrap;gap:0 18px}
 .phead .tabs a{white-space:normal}
@@ -119,16 +121,9 @@ body:not(.home) .sec{padding:32px 0}
 @media(max-width:760px){.home .hero-grid{gap:26px}}
 :lang(km) a[href="/research/"][hreflang="en"]::after{content:" EN";font:600 11px "Instrument Sans",sans-serif;opacity:.9}
 @media(max-width:410px){.catalog .tagline:lang(km){font-size:16px}}
-.products .product:has(.ptitle a[href^="/translit/"]){grid-column:1/-1;background:linear-gradient(118deg,#f3f8ff,#dfedff)}
-.catalog .product:has(.ptitle a[href^="/translit/"]) .summary{max-width:68ch}
 .overview:has(.appicon[src="/translit/icon.svg"]) .sections{grid-template-columns:repeat(2,minmax(0,1fr))}
 .overview:has(.appicon[src="/translit/icon.svg"]) pre{white-space:pre-wrap;overflow-wrap:anywhere;border-radius:12px;font-size:clamp(13px,1.3vw,16px)}
 @media(max-width:480px){
  .overview:has(.appicon[src="/translit/icon.svg"]) .ptag{font-size:18px}
  .overview:has(.appicon[src="/translit/icon.svg"]) pre{padding:12px 9px}
-}
-@media(min-width:900px){
- .catalog .product:has(.ptitle a[href^="/translit/"]) .ptext{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:40px;align-items:center}
- .catalog .product:has(.ptitle a[href^="/translit/"]) .ptext>*{grid-column:1}
- .catalog .product:has(.ptitle a[href^="/translit/"]) .ptext .cta{grid-column:2;grid-row:1/5;margin:0;padding:0}
 }
