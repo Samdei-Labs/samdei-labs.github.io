@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Samdei Check · Samdei Labs</title>
+<meta name="description" content="Samdei Check is an experimental Khmer spell checker that runs in your browser.">
+<link rel="canonical" href="https://samdei-labs.github.io/check/">
+<link rel="icon" href="/check/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="check.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#" aria-label="Samdei Check">
+    <svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#2156d9"/><g fill="#ffffff" opacity=".9"><rect x="4" y="4" width="5" height="5"/><rect x="14" y="4" width="5" height="5"/><rect x="9" y="9" width="5" height="5"/><rect x="19" y="9" width="5" height="5"/><rect x="4" y="14" width="5" height="5"/><rect x="14" y="14" width="5" height="5"/><rect x="9" y="19" width="5" height="5"/></g><rect x="19" y="19" width="5" height="5" fill="#e5484d"/></svg>
+    Samdei Check
+  </a>
+  <nav class="nav">
+    <a class="link" href="/products/">Samdei Labs</a>
+    <button class="link" id="howBtn" type="button">How it works</button>
+    <button class="btn" id="setBtn" type="button" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="t">Settings</span></button>
+  </nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Khmer spell checker<span>កម្មវិធីពិនិត្យអក្ខរាវិរុទ្ធខ្មែរ</span></h1>
+    <p>Type or paste Khmer text, then click a highlight to review suggestions.</p>
+  </div>
+  <svg id="wave" viewBox="0 0 380 120" aria-hidden="true"></svg>
+</div></section>
+
+<main class="app"><div class="wrap">
+  <section class="card" aria-label="Editor">
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Checking mode">
+        <button type="button" id="mStd" aria-pressed="true">Standard</button>
+        <button type="button" id="mThr" aria-pressed="false">Thorough</button>
+      </div>
+      <select id="examples" aria-label="Try an example">
+        <option value="">Try an example</option>
+      </select>
+      <div class="icons">
+        <button class="ico" id="undo" type="button" aria-label="Undo" title="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+        <button class="ico" id="redo" type="button" aria-label="Redo" title="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
+        <button class="ico" id="copy" type="button" aria-label="Copy text" title="Copy text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg></button>
+        <button class="ico" id="clear" type="button" aria-label="Clear text" title="Clear text"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button>
+      </div>
+    </div>
+    <div class="ed">
+      <div class="bd" id="bd" aria-hidden="true"></div>
+      <textarea id="ta" spellcheck="false" lang="km" aria-label="Khmer text" placeholder="Type or paste Khmer text…"></textarea>
+    </div>
+    <div class="typing" id="typing" aria-live="polite"><small>While typing</small><span class="status" id="typingHint">Word candidates appear here as you type.</span></div>
+    <div class="foot">
+      <div class="legend">
+        <span><i class="dot-spelling"></i>Spelling</span>
+        <span><i class="dot-spacing"></i>Spacing</span>
+        <span><i class="dot-text_form"></i>Text form</span>
+      </div>
+      <div class="grow">
+        <span id="chars">0 characters</span>
+        <span id="count">0 suggestions</span>
+        <button class="primary" id="checkBtn" type="button" disabled>Loading…</button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="card side" aria-label="Suggestions">
+    <div class="bar">
+      <h2>Suggestions <span class="badge" id="badge">0</span></h2>
+      <div class="pager">
+        <button class="ico" id="prev" type="button" aria-label="Previous suggestion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <span id="pos">0 / 0</span>
+        <button class="ico" id="next" type="button" aria-label="Next suggestion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+</div></main>
+
+<footer><div class="wrap">
+  <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Your text stays in this browser</span>
+  <span class="vis" id="ver">Experimental prototype</span>
+  <div class="r">
+    <button class="link" id="licBtn" type="button">Licenses</button>
+    <span>Samdei Labs</span>
+  </div>
+</div></footer>
+
+<dialog id="howDlg" aria-labelledby="howT">
+  <div class="hd"><h3 id="howT">How it works</h3><button class="ico" data-close type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="bdy">
+    <p>Samdei Check uses no machine-learning model. Everything runs on this page with a dictionary, error rules and a small decoder.</p>
+    <ol class="steps">
+      <li><b>1</b><span><strong>Normalize.</strong> Characters typed in the wrong order (សី្រ → ស្រី) and invisible characters are fixed first and flagged as <em>Text form</em>.</span></li>
+      <li><b>2</b><span><strong>Find candidates.</strong> From every cluster, the dictionary is searched while allowing likely slips: keys next to each other or one Shift away on the NiDA layout, letters that sound alike, a silent final រ, a missing subscript, ំ / ម្ and more.</span></li>
+      <li><b>3</b><span><strong>Pick the best path.</strong> Candidates form a lattice. The cheapest path combines how likely each slip is, how common each word is and which words go together.</span></li>
+      <li><b>4</b><span><strong>Suggest.</strong> A word is flagged only when the corrected path is clearly cheaper than leaving the text as it is.</span></li>
+    </ol>
+    <p><strong>Standard</strong> flags words that are not in the dictionary and known misspellings. <strong>Thorough</strong> also flags real words that look wrong in context (ដែល → ដែរ) and non-standard variants. Spelling follows the Royal Academy of Cambodia dictionary (2022).</p>
+    <p class="vis">On the 330-sentence pilot set, Standard fixes about 60% of sentences and changes under 1% of clean ones. Real-word errors are still weak.</p>
+  </div>
+</dialog>
+<dialog id="setDlg" aria-labelledby="setT">
+  <div class="hd"><h3 id="setT">Settings</h3><button class="ico" data-close type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="bdy">
+    <label class="row"><span>Check as you type<small>Re-check a moment after you stop typing.</small></span><input class="sw" type="checkbox" id="optLive" checked></label>
+    <label class="row"><span>Word candidates while typing<small>Show completions and corrections for the word at the cursor.</small></span><input class="sw" type="checkbox" id="optTyping" checked></label>
+    <label class="row"><span>Use context data<small>Word-pair statistics that help with real-word errors (larger download).</small></span><input class="sw" type="checkbox" id="optCtx" checked></label>
+  </div>
+</dialog>
+<dialog id="licDlg" aria-labelledby="licT">
+  <div class="hd"><h3 id="licT">Licenses</h3><button class="ico" data-close type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="bdy">
+    <p>Code: MIT. Normalization ported from SIL khnormal (MIT). The bundled data comes from these sources; several are for noncommercial use only.</p>
+    <ul class="lic" id="licList"></ul>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
